@@ -383,7 +383,17 @@ parameters, `Fn::Sub`, `Fn::Join`, `Fn::Select`, `Fn::Split`, `Fn::FindInMap`, a
 template's Conditions; a resource whose Condition is false is left out. What cannot be known
 before deployment, such as `Fn::ImportValue`, stays a visible placeholder and is listed in the
 notes. With `--previous` (the template the stack runs now, from `aws cloudformation get-template`),
-only what changes is reviewed. SAM templates are read after `sam build`. The YAML reader is
+only what changes is reviewed.
+
+SAM templates (`Transform: AWS::Serverless-2016-10-31`) are read directly, with no `sam build`:
+each function and state machine without a `Role` gets the role SAM would create for it
+(`<Function>Role`), with SAM's own defaults (basic execution, X-Ray when tracing is on, VPC access
+with a `VpcConfig`, the SQS, Kinesis, DynamoDB and MSK event policies, a dead-letter queue policy),
+`Globals`, and everything in `Policies`: AWS managed policy names, ARNs, inline statements and all
+81 SAM policy templates (`S3ReadPolicy`, `DynamoDBCrudPolicy` and the rest) with their parameters
+filled in. The test suite checks this against AWS's own transform. What SAM builds that iam-trace
+does not (connectors, MQ, self-managed Kafka and DocumentDB event policies, nested applications)
+is listed in the notes, and a function URL with `AuthType: NONE` is pointed out. The YAML reader is
 built in (iam-trace has no dependencies) and refuses anchors, aliases and unknown tags rather
 than half-reading them. `examples/sample/cloudformation-template.yaml` is a template to try it on.
 

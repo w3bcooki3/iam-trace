@@ -278,8 +278,9 @@ def test_loops_and_deep_nesting_end_with_an_answer() -> None:
 def test_refuses_what_it_cannot_review() -> None:
     with pytest.raises(TemplateError, match="no Resources"):
         review("Description: nothing\n", CAT)
-    with pytest.raises(TemplateError, match="SAM template"):
-        review("Transform: AWS::Serverless-2016-10-31\nResources: {}\n", CAT)
+    # a SAM template is read (tests/unit/test_sam.py); another transform is named in the notes, not applied
+    assert review("Transform: AWS::Serverless-2016-10-31\nResources: {}\n", CAT)["documents"] == []
+    assert any("AWS::Include" in n for n in to_plan("Transform: AWS::Include\nResources: {}\n")[1])
     with pytest.raises(TemplateError, match="line 2"):
         review("Resources:\n  A: [1\n", CAT)
 

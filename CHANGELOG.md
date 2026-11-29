@@ -14,6 +14,11 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
   `--previous` reviews only what changes from the template the stack runs now. The Terraform
   plan screen is now *Plan or template* and tells the two apart by itself. A built-in YAML reader
   keeps iam-trace free of dependencies; it refuses anchors, aliases and unknown tags.
+- **SAM templates** are reviewed directly, without `sam build`: the role SAM creates for each
+  function and state machine, with SAM's defaults, `Globals`, managed policy names, inline
+  statements and all 81 SAM policy templates filled in, checked in the tests against AWS's own
+  transform. Connectors and other parts SAM builds that are not expanded are named in the notes;
+  a function URL open to anyone is pointed out. `scripts/sync_sam.py` refreshes the SAM data.
 
 - **Account drift**: `iam-trace drift OLD NEW` and a new Account drift screen compare two account
   exports: new and closed paths to admin, new admins and entry points, users and roles added or
@@ -249,6 +254,9 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
   Content-Security-Policy allows neither `unsafe-eval` nor inline styles.
 
 ### Fixed
+
+- A CloudFormation resource whose `Type` is not text is left out with a note instead of stopping the
+  review.
 
 - Who can and Data access checked requests with no context, so a common SCP that allows only
   some regions denied everything and both said nobody had access. Like the escalation analysis,

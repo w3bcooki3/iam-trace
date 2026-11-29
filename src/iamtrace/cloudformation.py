@@ -9,6 +9,9 @@ resource is read:
   AWS::IAM::UserToGroupAddition,
 - AWS::S3::BucketPolicy and AWS::KMS::Key (resource policies).
 
+A SAM template (Transform: AWS::Serverless-2016-10-31) is first given the roles SAM would create for its functions
+and state machines (iamtrace.sam), so those are reviewed too.
+
 Intrinsic functions are resolved the way CloudFormation would for this stack: Ref and Fn::GetAtt to the
 template's own resources (their names, or the names CloudFormation would generate), parameters (from
 --parameter, else their defaults), pseudo parameters, Fn::Sub, Fn::Join, Fn::Select, Fn::Split,
@@ -29,6 +32,7 @@ from typing import Any
 
 from iamtrace.catalog import Catalog
 from iamtrace.cfnyaml import YamlError, loads
+from iamtrace.sam import expand, is_sam
 from iamtrace.terraform import TerraformError
 from iamtrace.terraform import review as plan_review
 
@@ -64,15 +68,12 @@ class _Stack:
     def __init__(self, tpl: Any, label: str, params: dict[str, str], account: str, region: str, stack: str) -> None:
         if not isinstance(tpl, dict) or not isinstance(tpl.get("Resources"), dict):
             raise TemplateError(f"{label}: not a CloudFormation template (no Resources section)")
-        if tpl.get("Transform"):
+        sam_notes: list[str] = []
+        if is_sam(tpl):
+            tpl, sam_notes = expand(tpl, label)  # the roles SAM would create, so they can be reviewed
+        elif tpl.get("Transform"):
             t = tpl["Transform"]
-            names = t if isinstance(t, list) else [t]
-            if any(isinstance(x, str) and x.startswith("AWS::Serverless") for x in names):
-                raise TemplateError(
-                    f"{label}: a SAM template (Transform: AWS::Serverless). Review the processed template instead: "
-                    "sam build, then the template in .aws-sam/build, "
-                    "or aws cloudformation get-template --template-stage Processed"
-                )
+            sam_notes.append(f"{label}: the transform {t} is not applied; review the processed template.")
         self.tpl, self.label = tpl, label
         self.pseudo = {
             "AWS::AccountId": account,
@@ -87,7 +88,7 @@ class _Stack:
             "AWS::NotificationARNs": [],
         }
         self.stack = stack
-        self.notes: list[str] = []
+        self.notes: list[str] = list(sam_notes)
         self.params: dict[str, Any] = {}
         for name, p in (tpl.get("Parameters") or {}).items():
             if not isinstance(p, dict):
@@ -105,7 +106,14 @@ class _Stack:
         for name in params:
             if name not in self.params:
                 self.notes.append(f"{label}: --parameter {name} is not a parameter of this template; ignored.")
-        self.resources: dict[str, dict[str, Any]] = {k: v for k, v in tpl["Resources"].items() if isinstance(v, dict)}
+        self.resources: dict[str, dict[str, Any]] = {}
+        for k, v in tpl["Resources"].items():
+            if not isinstance(v, dict):
+                continue
+            if not isinstance(v.get("Type", ""), str):
+                self.notes.append(f"{label}: resource {k} has a Type that is not text; left out.")
+                continue
+            self.resources[k] = v
         self._conds: dict[str, bool] = {}
         self._depth = 0
         self._naming: set[str] = set()

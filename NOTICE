@@ -8,3 +8,10 @@ the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). i
 only each path's ID, name, category, required permissions and first-documented source, and, for
 the benchmark, its prerequisites. scripts/sync_catalog.py and scripts/pathfinding_cases.py
 regenerate them.
+
+src/iamtrace/data/sam_policy_templates.json and src/iamtrace/data/sam_managed_policies.json are
+derived from AWS SAM Translator (https://github.com/aws/serverless-application-model, the
+aws-sam-translator 1.118.0 package), Copyright Amazon.com, Inc. or its affiliates, licensed under the
+Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). iam-trace keeps each policy
+template's parameter names and policy statements, and the AWS managed policy names and ARNs for the
+aws partition. scripts/sync_sam.py regenerates them.

@@ -1,0 +1,57 @@
+# A SAM template to try `iam-trace cloudformation` on: the shop's checkout function and a nightly job.
+# iam-trace builds the roles SAM would create for them and reviews those.
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Shop checkout and a nightly export
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Tracing: Active
+
+Resources:
+  Uploads:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "shop-uploads-${AWS::AccountId}"
+
+  Orders:
+    Type: AWS::Serverless::SimpleTable
+    Properties:
+      TableName: orders
+
+  Checkout:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: checkout.handler
+      CodeUri: src/
+      Policies:
+        - S3ReadPolicy:
+            BucketName: !Ref Uploads
+        - DynamoDBCrudPolicy:
+            TableName: !Ref Orders
+      FunctionUrlConfig:
+        AuthType: NONE
+
+  NightlyExport:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: export.handler
+      CodeUri: src/
+      Events:
+        Nightly:
+          Type: Schedule
+          Properties:
+            Schedule: cron(0 2 * * ? *)
+      Policies:
+        - S3CrudPolicy:
+            BucketName: !Ref Uploads
+        # "so the job can deploy its own helper functions"
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action:
+                - iam:PassRole
+                - lambda:CreateFunction
+                - lambda:InvokeFunction
+              Resource: "*"
