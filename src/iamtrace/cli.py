@@ -330,11 +330,13 @@ def cmd_escalate(args: argparse.Namespace) -> int:
     out = {"text": escalate_text, "json": to_json, "sarif": escalate_sarif}[args.format](report)
     sys.stdout.write(out)
     any_finding = bool(report["paths"]) or any(p["techniques"] for p in report["principals"])
-    hypothetical = report["start"].endswith("/policy-under-test")
+    # without --principal there is no starting principal: "admin" then comes from the paths alone
+    start = report.get("start") or ""
+    hypothetical = start.endswith("/policy-under-test")
     admin = bool(report["paths"]) or any(
         p["admin_equivalent"]
         for p in report["principals"]
-        if p["arn"] == report["start"] or (hypothetical and p["arn"].endswith("/policy-under-test"))
+        if (start and p["arn"] == start) or (hypothetical and p["arn"].endswith("/policy-under-test"))
     )
     if args.fail_on == "any" and any_finding:
         return 1

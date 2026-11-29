@@ -135,7 +135,7 @@ Inputs:
 
 - Policies: `--identity`, `--resource-policy` and `--session-policy` can each be repeated, plus
   `--boundary`. `--scp` and `--rcp` take one organization level per flag, root first, with files
-  comma-separated.
+  comma-separated. A file can hold one policy or a JSON array of them.
 - Principals: `--principal` accepts IAM users, roles, assumed-role sessions, federated users,
   account root, `service:lambda.amazonaws.com` or `anonymous`. A role ARN is evaluated as a
   session of that role, because roles act only through their sessions.

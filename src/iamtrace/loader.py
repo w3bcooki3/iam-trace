@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Any
 
@@ -43,7 +44,19 @@ def load_levels(specs: list[str] | None, policy_type: PolicyType) -> list[list[P
     """Each spec is one organization level, root first; files in a level are comma-separated."""
     if not specs:
         return None
-    return [[load_policy(f.strip(), policy_type) for f in spec.split(",") if f.strip()] for spec in specs]
+    return [[pol for f in spec.split(",") if f.strip() for pol in _load_many(f.strip(), policy_type)] for spec in specs]
+
+
+def _load_many(path: str, policy_type: PolicyType) -> list[Policy]:
+    """One policy document, or a JSON array of them (the web app's scps.json), as policies of one level."""
+    text = read_file(path)
+    value = load_json(text, Path(path).name).value
+    if not isinstance(value, list):
+        return [policy_from_text(text, policy_type, Path(path).name)]
+    if not value:
+        raise PolicyError(f"{path}: the list holds no policies")
+    name = Path(path).name
+    return [policy_from_text(json.dumps(doc), policy_type, f"{name}[{i}]") for i, doc in enumerate(value)]
 
 
 def parse_context(pairs: list[str] | None, json_file: str | None) -> dict[str, Any]:

@@ -255,6 +255,11 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ### Fixed
 
+- `iam-trace escalate --auth-details FILE` without `--principal` (the whole-account review in the
+  README) printed its report and then crashed on the missing starting principal.
+- `--scp` now also takes a file holding a JSON array of SCPs, like the web app and its sample
+  `scps.json`; each one counts at that level. A file with one policy works as before.
+
 - A CloudFormation resource whose `Type` is not text is left out with a note instead of stopping the
   review.
 

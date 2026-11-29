@@ -303,3 +303,49 @@ def test_cli_strict_context(tmp_path: Any, capsys: Any) -> None:
     assert "needs MFA" in capsys.readouterr().out
     main(["escalate", "--auth-details", str(f), "--principal", DEV, "--strict-context"])
     assert "none found" in capsys.readouterr().out
+
+
+def test_cli_escalate_without_principal(capsys: Any) -> None:
+    """The README's `escalate --auth-details auth.json --inventory inventory.json` (no --principal)
+    reviews the whole account; it used to print the report and then crash on the missing start."""
+    from pathlib import Path
+
+    from iamtrace.cli import main
+
+    sample = Path(__file__).resolve().parents[2] / "examples" / "sample"
+    args = [
+        "escalate",
+        "--auth-details",
+        str(sample / "auth-details.json"),
+        "--inventory",
+        str(sample / "inventory.json"),
+    ]
+    assert main(args) == 0
+    assert capsys.readouterr().out.strip()
+    for gate in ("admin", "any"):
+        assert main([*args, "--fail-on", gate]) in (0, 1)
+
+
+def test_scp_file_may_hold_a_list(tmp_path: Any) -> None:
+    """--scp takes the web app's scps.json (a JSON array) as well as one document per file."""
+    import json
+
+    from iamtrace.loader import load_levels
+    from iamtrace.model import PolicyError, PolicyType
+
+    allow = {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Action": "*", "Resource": "*"}]}
+    deny = {"Version": "2012-10-17", "Statement": [{"Effect": "Deny", "Action": "iam:*", "Resource": "*"}]}
+    one, many, empty = tmp_path / "one.json", tmp_path / "many.json", tmp_path / "empty.json"
+    one.write_text(json.dumps(allow))
+    many.write_text(json.dumps([allow, deny]))
+    empty.write_text("[]")
+    levels = load_levels([str(one), f"{many},{one}"], PolicyType.SCP)
+    assert levels is not None
+    assert [len(level) for level in levels] == [1, 3]
+    assert levels[1][1].id == "many.json[1]"
+    try:
+        load_levels([str(empty)], PolicyType.SCP)
+    except PolicyError as e:
+        assert "no policies" in str(e)
+    else:
+        raise AssertionError("an empty list must be refused")
