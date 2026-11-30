@@ -47,6 +47,21 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "BatchGetIntentForProfile": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "intents"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "BatchGetProfile": {
    "access_level": "Read",
    "flags": {
@@ -398,6 +413,21 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "DeleteIntentDefinition": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "intents"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "DeleteProfile": {
    "access_level": "Write",
    "flags": {
@@ -725,6 +755,21 @@
    },
    "resource_types": [
     "integrations"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetIntentDefinition": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "intents"
    ],
    "condition_keys": [],
    "data_plane": false
@@ -1217,6 +1262,19 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "ListIntentTypes": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "ListObjectTypeAttributeValues": {
    "access_level": "List",
    "flags": {
@@ -1440,6 +1498,7 @@
     "event-streams",
     "event-triggers",
     "integrations",
+    "intents",
     "layouts",
     "object-types",
     "recommender-filters",
@@ -1521,6 +1580,21 @@
    },
    "resource_types": [
     "integrations"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "PutIntentDefinition": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "intents"
    ],
    "condition_keys": [],
    "data_plane": false
@@ -1662,6 +1736,7 @@
     "event-streams",
     "event-triggers",
     "integrations",
+    "intents",
     "layouts",
     "object-types",
     "recommender-filters",
@@ -1691,6 +1766,7 @@
     "event-streams",
     "event-triggers",
     "integrations",
+    "intents",
     "layouts",
     "object-types",
     "recommender-filters",
@@ -1812,6 +1888,9 @@
   ],
   "integrations": [
    "arn:${Partition}:profile:${Region}:${Account}:domains/${DomainName}/integrations/${Uri}"
+  ],
+  "intents": [
+   "arn:${Partition}:profile:${Region}:${Account}:domains/${DomainName}/intents/${IntentDomain}"
   ],
   "layouts": [
    "arn:${Partition}:profile:${Region}:${Account}:domains/${DomainName}/layouts/${LayoutDefinitionName}"

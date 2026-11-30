@@ -1,0 +1,82 @@
+{
+ "prefix": "elasticfilesystem-endpoint",
+ "name": "EFS Endpoint",
+ "actions": {
+  "ClientMount": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "file-system"
+   ],
+   "condition_keys": [
+    "elasticfilesystem:AccessPointArn",
+    "elasticfilesystem:AccessedViaMountTarget",
+    "elasticfilesystem:AccessedViaRegionalEndpoint"
+   ],
+   "data_plane": null
+  },
+  "ClientRootAccess": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "file-system"
+   ],
+   "condition_keys": [
+    "elasticfilesystem:AccessPointArn",
+    "elasticfilesystem:AccessedViaMountTarget",
+    "elasticfilesystem:AccessedViaRegionalEndpoint"
+   ],
+   "data_plane": null
+  },
+  "ClientWrite": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "file-system"
+   ],
+   "condition_keys": [
+    "elasticfilesystem:AccessPointArn",
+    "elasticfilesystem:AccessedViaMountTarget",
+    "elasticfilesystem:AccessedViaRegionalEndpoint"
+   ],
+   "data_plane": null
+  }
+ },
+ "resources": {
+  "access-point": [
+   "arn:${Partition}:elasticfilesystem:${Region}:${Account}:access-point/${AccessPointId}"
+  ],
+  "file-system": [
+   "arn:${Partition}:elasticfilesystem:${Region}:${Account}:file-system/${FileSystemId}"
+  ]
+ },
+ "condition_keys": {
+  "aws:ResourceTag/${TagKey}": [
+   "String"
+  ],
+  "elasticfilesystem:AccessPointArn": [
+   "ARN"
+  ],
+  "elasticfilesystem:AccessedViaMountTarget": [
+   "Bool"
+  ],
+  "elasticfilesystem:AccessedViaRegionalEndpoint": [
+   "Bool"
+  ]
+ }
+}

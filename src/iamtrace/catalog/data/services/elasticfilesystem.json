@@ -19,6 +19,7 @@
   "ClientMount": {
    "access_level": "Read",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -29,9 +30,10 @@
    ],
    "condition_keys": [
     "elasticfilesystem:AccessPointArn",
-    "elasticfilesystem:AccessedViaMountTarget"
+    "elasticfilesystem:AccessedViaMountTarget",
+    "elasticfilesystem:AccessedViaRegionalEndpoint"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "ClientRootAccess": {
    "access_level": "Write",
@@ -46,7 +48,8 @@
    ],
    "condition_keys": [
     "elasticfilesystem:AccessPointArn",
-    "elasticfilesystem:AccessedViaMountTarget"
+    "elasticfilesystem:AccessedViaMountTarget",
+    "elasticfilesystem:AccessedViaRegionalEndpoint"
    ],
    "data_plane": null
   },
@@ -63,7 +66,8 @@
    ],
    "condition_keys": [
     "elasticfilesystem:AccessPointArn",
-    "elasticfilesystem:AccessedViaMountTarget"
+    "elasticfilesystem:AccessedViaMountTarget",
+    "elasticfilesystem:AccessedViaRegionalEndpoint"
    ],
    "data_plane": null
   },
@@ -100,6 +104,21 @@
     "aws:TagKeys",
     "elasticfilesystem:Encrypted"
    ],
+   "data_plane": false
+  },
+  "CreateMountSession": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "file-system"
+   ],
+   "condition_keys": [],
    "data_plane": false
   },
   "CreateMountTarget": {
@@ -614,6 +633,9 @@
    "ARN"
   ],
   "elasticfilesystem:AccessedViaMountTarget": [
+   "Bool"
+  ],
+  "elasticfilesystem:AccessedViaRegionalEndpoint": [
    "Bool"
   ],
   "elasticfilesystem:CreateAction": [

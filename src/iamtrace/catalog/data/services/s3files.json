@@ -5,6 +5,7 @@
   "ClientMount": {
    "access_level": "Read",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -14,9 +15,11 @@
     "file-system"
    ],
    "condition_keys": [
-    "s3files:AccessPointArn"
+    "s3files:AccessPointArn",
+    "s3files:AccessedViaMountTarget",
+    "s3files:AccessedViaRegionalEndpoint"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "ClientRootAccess": {
    "access_level": "Write",
@@ -30,7 +33,9 @@
     "file-system"
    ],
    "condition_keys": [
-    "s3files:AccessPointArn"
+    "s3files:AccessPointArn",
+    "s3files:AccessedViaMountTarget",
+    "s3files:AccessedViaRegionalEndpoint"
    ],
    "data_plane": null
   },
@@ -46,7 +51,9 @@
     "file-system"
    ],
    "condition_keys": [
-    "s3files:AccessPointArn"
+    "s3files:AccessPointArn",
+    "s3files:AccessedViaMountTarget",
+    "s3files:AccessedViaRegionalEndpoint"
    ],
    "data_plane": null
   },
@@ -82,6 +89,21 @@
     "aws:RequestTag/${TagKey}",
     "aws:TagKeys"
    ],
+   "data_plane": false
+  },
+  "CreateMountSession": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "file-system"
+   ],
+   "condition_keys": [],
    "data_plane": false
   },
   "CreateMountTarget": {
@@ -399,6 +421,12 @@
   ],
   "s3files:AccessPointArn": [
    "ARN"
+  ],
+  "s3files:AccessedViaMountTarget": [
+   "Bool"
+  ],
+  "s3files:AccessedViaRegionalEndpoint": [
+   "Bool"
   ],
   "s3files:CreateAction": [
    "String"

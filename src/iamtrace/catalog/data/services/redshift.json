@@ -464,7 +464,10 @@
     "IsWrite": true
    },
    "resource_types": [],
-   "condition_keys": [],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
    "data_plane": false
   },
   "CreateRedshiftIdcApplication": {
@@ -477,7 +480,10 @@
     "IsWrite": true
    },
    "resource_types": [],
-   "condition_keys": [],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
    "data_plane": false
   },
   "CreateSavedQuery": {
@@ -557,6 +563,8 @@
     "hsmconfiguration",
     "integration",
     "parametergroup",
+    "qev2idcapplication",
+    "redshiftidcapplication",
     "securitygroup",
     "securitygroupingress-cidr",
     "securitygroupingress-ec2securitygroup",
@@ -918,6 +926,8 @@
     "hsmconfiguration",
     "integration",
     "parametergroup",
+    "qev2idcapplication",
+    "redshiftidcapplication",
     "securitygroup",
     "securitygroupingress-cidr",
     "securitygroupingress-ec2securitygroup",
@@ -1575,6 +1585,8 @@
     "hsmconfiguration",
     "integration",
     "parametergroup",
+    "qev2idcapplication",
+    "redshiftidcapplication",
     "securitygroup",
     "securitygroupingress-cidr",
     "securitygroupingress-ec2securitygroup",
@@ -1888,6 +1900,18 @@
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
     "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "ModifyAccountAttributes": {
+   "access_level": "Permissions management",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": true,
+    "IsTaggingOnly": false,
+    "IsWrite": true
    },
    "resource_types": [],
    "condition_keys": [],
