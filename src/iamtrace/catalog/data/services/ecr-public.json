@@ -2,6 +2,22 @@
  "prefix": "ecr-public",
  "name": "Elastic Container Registry Public",
  "actions": {
+  "AssociateRepositories": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "premium-repository",
+    "repository"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "BatchCheckLayerAvailability": {
    "access_level": "Read",
    "flags": {
@@ -12,6 +28,7 @@
     "IsWrite": false
    },
    "resource_types": [
+    "premium-repository",
     "repository"
    ],
    "condition_keys": [],
@@ -27,6 +44,7 @@
     "IsWrite": true
    },
    "resource_types": [
+    "premium-repository",
     "repository"
    ],
    "condition_keys": [],
@@ -42,9 +60,28 @@
     "IsWrite": true
    },
    "resource_types": [
+    "premium-repository",
     "repository"
    ],
    "condition_keys": [],
+   "data_plane": false
+  },
+  "CreatePremiumRepository": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "premium-repository"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
    "data_plane": false
   },
   "CreateRepository": {
@@ -63,6 +100,36 @@
     "aws:RequestTag/${TagKey}",
     "aws:TagKeys"
    ],
+   "data_plane": false
+  },
+  "DeletePremiumRepository": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "premium-repository"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DeletePremiumRepositoryPolicy": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "premium-repository"
+   ],
+   "condition_keys": [],
    "data_plane": false
   },
   "DeleteRepository": {
@@ -95,6 +162,66 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "DescribeEntitledImageTags": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "entitled-repository"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DescribeEntitledImages": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "entitled-repository"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DescribeEntitledRepositories": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "entitled-repository"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DescribeImageScanFindings": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "premium-repository"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "DescribeImageTags": {
    "access_level": "List",
    "flags": {
@@ -105,6 +232,7 @@
     "IsWrite": false
    },
    "resource_types": [
+    "premium-repository",
     "repository"
    ],
    "condition_keys": [],
@@ -120,7 +248,23 @@
     "IsWrite": false
    },
    "resource_types": [
+    "premium-repository",
     "repository"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DescribePremiumRepositories": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "premium-repository"
    ],
    "condition_keys": [],
    "data_plane": false
@@ -155,6 +299,22 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "DisassociateRepositories": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "premium-repository",
+    "repository"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "GetAuthorizationToken": {
    "access_level": "Read",
    "flags": {
@@ -165,6 +325,66 @@
     "IsWrite": false
    },
    "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetDownloadUrlForPublisherReport": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "registry"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetPremiumImage": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "entitled-repository",
+    "premium-repository"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "GetPremiumRepositoryCatalogData": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "premium-repository"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetPremiumRepositoryPolicy": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "premium-repository"
+   ],
    "condition_keys": [],
    "data_plane": false
   },
@@ -223,7 +443,23 @@
     "IsWrite": true
    },
    "resource_types": [
+    "premium-repository",
     "repository"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListPublisherReports": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "registry"
    ],
    "condition_keys": [],
    "data_plane": false
@@ -238,6 +474,7 @@
     "IsWrite": false
    },
    "resource_types": [
+    "premium-repository",
     "repository"
    ],
    "condition_keys": [],
@@ -253,7 +490,38 @@
     "IsWrite": true
    },
    "resource_types": [
+    "premium-repository",
     "repository"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "PutPremiumRepositoryCatalogData": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "premium-repository"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "PutPremiumRepositoryProducts": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "premium-repository"
    ],
    "condition_keys": [],
    "data_plane": false
@@ -288,6 +556,37 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "SetImageStatus": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "premium-repository",
+    "repository"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "SetPremiumRepositoryPolicy": {
+   "access_level": "Permissions management",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": true,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "premium-repository"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "SetRepositoryPolicy": {
    "access_level": "Permissions management",
    "flags": {
@@ -303,6 +602,22 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "SetRepositoryState": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "premium-repository",
+    "repository"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "TagResource": {
    "access_level": "Tagging",
    "flags": {
@@ -313,6 +628,7 @@
     "IsWrite": true
    },
    "resource_types": [
+    "premium-repository",
     "repository"
    ],
    "condition_keys": [
@@ -331,6 +647,7 @@
     "IsWrite": true
    },
    "resource_types": [
+    "premium-repository",
     "repository"
    ],
    "condition_keys": [
@@ -348,6 +665,7 @@
     "IsWrite": true
    },
    "resource_types": [
+    "premium-repository",
     "repository"
    ],
    "condition_keys": [],
@@ -355,6 +673,12 @@
   }
  },
  "resources": {
+  "entitled-repository": [
+   "arn:${Partition}:ecr-public:::entitled-repository/${RegistryAlias}/${RepositoryName}"
+  ],
+  "premium-repository": [
+   "arn:${Partition}:ecr-public::${Account}:premium-repository/${RepositoryName}"
+  ],
   "registry": [
    "arn:${Partition}:ecr-public::${Account}:registry/${RegistryId}"
   ],

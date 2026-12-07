@@ -19,6 +19,21 @@
    ],
    "data_plane": false
   },
+  "CreateCertificateAuthorityAssociation": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "certificate-authority"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "CreateCertificateAuthorityAuditReport": {
    "access_level": "Write",
    "flags": {
@@ -32,6 +47,24 @@
     "certificate-authority"
    ],
    "condition_keys": [],
+   "data_plane": false
+  },
+  "CreateCertificateAuthorityReplica": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "certificate-authority"
+   ],
+   "condition_keys": [
+    "acm-pca:ReplicaRegion",
+    "aws:ResourceTag/${TagKey}"
+   ],
    "data_plane": false
   },
   "CreatePermission": {
@@ -50,6 +83,21 @@
    "data_plane": false
   },
   "DeleteCertificateAuthority": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "certificate-authority"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DeleteCertificateAuthorityAssociation": {
    "access_level": "Write",
    "flags": {
     "IsDataPlane": false,
@@ -212,7 +260,41 @@
     "certificate-authority"
    ],
    "condition_keys": [
-    "acm-pca:TemplateArn"
+    "acm-pca:TemplateArn",
+    "acm-pca:x509Ext/BasicConstraints/CA",
+    "acm-pca:x509Ext/BasicConstraints/critical",
+    "acm-pca:x509Ext/BasicConstraints/pathLen",
+    "acm-pca:x509Ext/BasicConstraints/present",
+    "acm-pca:x509Ext/ExtendedKeyUsage",
+    "acm-pca:x509Ext/ExtendedKeyUsage/count",
+    "acm-pca:x509Ext/ExtendedKeyUsage/critical",
+    "acm-pca:x509Ext/ExtendedKeyUsage/present",
+    "acm-pca:x509Ext/KeyUsage",
+    "acm-pca:x509Ext/KeyUsage/critical",
+    "acm-pca:x509Ext/KeyUsage/present",
+    "acm-pca:x509Key/algorithm",
+    "acm-pca:x509Key/curve",
+    "acm-pca:x509Key/namedCurve",
+    "acm-pca:x509Key/size",
+    "acm-pca:x509SAN/DNS",
+    "acm-pca:x509SAN/IP",
+    "acm-pca:x509SAN/Name/CN",
+    "acm-pca:x509SAN/OtherName/${OID}",
+    "acm-pca:x509SAN/RFC822",
+    "acm-pca:x509SAN/URI",
+    "acm-pca:x509SAN/count",
+    "acm-pca:x509SAN/critical",
+    "acm-pca:x509SAN/present",
+    "acm-pca:x509Signature/algorithm",
+    "acm-pca:x509Subject/C",
+    "acm-pca:x509Subject/CN",
+    "acm-pca:x509Subject/O",
+    "acm-pca:x509Subject/OU",
+    "acm-pca:x509Subject/empty",
+    "acm-pca:x509Validity/durationDays",
+    "acm-pca:x509Validity/durationHours",
+    "acm-pca:x509Validity/notAfter",
+    "acm-pca:x509Validity/notBefore"
    ],
    "data_plane": false
   },
@@ -226,6 +308,36 @@
     "IsWrite": false
    },
    "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListCertificateAuthorityAssociations": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "certificate-authority"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListCertificateAuthorityReplicas": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "certificate-authority"
+   ],
    "condition_keys": [],
    "data_plane": false
   },
@@ -361,8 +473,113 @@
   ]
  },
  "condition_keys": {
+  "acm-pca:ReplicaRegion": [
+   "String"
+  ],
   "acm-pca:TemplateArn": [
    "ARN"
+  ],
+  "acm-pca:x509Ext/BasicConstraints/CA": [
+   "Bool"
+  ],
+  "acm-pca:x509Ext/BasicConstraints/critical": [
+   "Bool"
+  ],
+  "acm-pca:x509Ext/BasicConstraints/pathLen": [
+   "Numeric"
+  ],
+  "acm-pca:x509Ext/BasicConstraints/present": [
+   "Bool"
+  ],
+  "acm-pca:x509Ext/ExtendedKeyUsage": [
+   "ArrayOfString"
+  ],
+  "acm-pca:x509Ext/ExtendedKeyUsage/count": [
+   "Numeric"
+  ],
+  "acm-pca:x509Ext/ExtendedKeyUsage/critical": [
+   "Bool"
+  ],
+  "acm-pca:x509Ext/ExtendedKeyUsage/present": [
+   "Bool"
+  ],
+  "acm-pca:x509Ext/KeyUsage": [
+   "ArrayOfString"
+  ],
+  "acm-pca:x509Ext/KeyUsage/critical": [
+   "Bool"
+  ],
+  "acm-pca:x509Ext/KeyUsage/present": [
+   "Bool"
+  ],
+  "acm-pca:x509Key/algorithm": [
+   "String"
+  ],
+  "acm-pca:x509Key/curve": [
+   "String"
+  ],
+  "acm-pca:x509Key/namedCurve": [
+   "Bool"
+  ],
+  "acm-pca:x509Key/size": [
+   "Numeric"
+  ],
+  "acm-pca:x509SAN/DNS": [
+   "ArrayOfString"
+  ],
+  "acm-pca:x509SAN/IP": [
+   "ArrayOfIPAddress"
+  ],
+  "acm-pca:x509SAN/Name/CN": [
+   "ArrayOfString"
+  ],
+  "acm-pca:x509SAN/OtherName/${OID}": [
+   "ArrayOfString"
+  ],
+  "acm-pca:x509SAN/RFC822": [
+   "ArrayOfString"
+  ],
+  "acm-pca:x509SAN/URI": [
+   "ArrayOfString"
+  ],
+  "acm-pca:x509SAN/count": [
+   "Numeric"
+  ],
+  "acm-pca:x509SAN/critical": [
+   "Bool"
+  ],
+  "acm-pca:x509SAN/present": [
+   "Bool"
+  ],
+  "acm-pca:x509Signature/algorithm": [
+   "String"
+  ],
+  "acm-pca:x509Subject/C": [
+   "ArrayOfString"
+  ],
+  "acm-pca:x509Subject/CN": [
+   "ArrayOfString"
+  ],
+  "acm-pca:x509Subject/O": [
+   "ArrayOfString"
+  ],
+  "acm-pca:x509Subject/OU": [
+   "ArrayOfString"
+  ],
+  "acm-pca:x509Subject/empty": [
+   "Bool"
+  ],
+  "acm-pca:x509Validity/durationDays": [
+   "Numeric"
+  ],
+  "acm-pca:x509Validity/durationHours": [
+   "Numeric"
+  ],
+  "acm-pca:x509Validity/notAfter": [
+   "Date"
+  ],
+  "acm-pca:x509Validity/notBefore": [
+   "Date"
   ],
   "aws:RequestTag/${TagKey}": [
    "String"

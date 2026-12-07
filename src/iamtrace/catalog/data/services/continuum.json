@@ -5,6 +5,7 @@
   "AssociateCollector": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -16,11 +17,12 @@
    "condition_keys": [
     "continuum:CollectorArn"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "CreateCodeFinding": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -31,11 +33,12 @@
     "environments"
    ],
    "condition_keys": [],
-   "data_plane": null
+   "data_plane": false
   },
   "CreateCodeScan": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -46,11 +49,12 @@
     "environments"
    ],
    "condition_keys": [],
-   "data_plane": null
+   "data_plane": false
   },
   "CreateCollector": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -60,11 +64,12 @@
     "collectors"
    ],
    "condition_keys": [],
-   "data_plane": null
+   "data_plane": false
   },
   "CreateEnvironment": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -77,11 +82,12 @@
    "condition_keys": [
     "continuum:RepositoryName"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "CreateIntegration": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -93,335 +99,9 @@
    "condition_keys": [
     "continuum:S3BucketName"
    ],
-   "data_plane": null
+   "data_plane": false
   },
-  "DeleteCollector": {
-   "access_level": "Write",
-   "flags": {
-    "IsList": false,
-    "IsPermissionManagement": false,
-    "IsTaggingOnly": false,
-    "IsWrite": true
-   },
-   "resource_types": [
-    "collectors"
-   ],
-   "condition_keys": [],
-   "data_plane": null
-  },
-  "DeleteEnvironment": {
-   "access_level": "Write",
-   "flags": {
-    "IsList": false,
-    "IsPermissionManagement": false,
-    "IsTaggingOnly": false,
-    "IsWrite": true
-   },
-   "resource_types": [
-    "environments"
-   ],
-   "condition_keys": [],
-   "data_plane": null
-  },
-  "DeleteIntegration": {
-   "access_level": "Write",
-   "flags": {
-    "IsList": false,
-    "IsPermissionManagement": false,
-    "IsTaggingOnly": false,
-    "IsWrite": true
-   },
-   "resource_types": [
-    "integrations"
-   ],
-   "condition_keys": [],
-   "data_plane": null
-  },
-  "DisassociateCollector": {
-   "access_level": "Write",
-   "flags": {
-    "IsList": false,
-    "IsPermissionManagement": false,
-    "IsTaggingOnly": false,
-    "IsWrite": true
-   },
-   "resource_types": [
-    "environments"
-   ],
-   "condition_keys": [
-    "continuum:CollectorArn"
-   ],
-   "data_plane": null
-  },
-  "GetCodeFinding": {
-   "access_level": "Read",
-   "flags": {
-    "IsList": false,
-    "IsPermissionManagement": false,
-    "IsTaggingOnly": false,
-    "IsWrite": false
-   },
-   "resource_types": [
-    "code-findings"
-   ],
-   "condition_keys": [],
-   "data_plane": null
-  },
-  "GetCodeIssue": {
-   "access_level": "Read",
-   "flags": {
-    "IsList": false,
-    "IsPermissionManagement": false,
-    "IsTaggingOnly": false,
-    "IsWrite": false
-   },
-   "resource_types": [
-    "code-issues"
-   ],
-   "condition_keys": [],
-   "data_plane": null
-  },
-  "GetCodeIssueArtifact": {
-   "access_level": "Read",
-   "flags": {
-    "IsList": false,
-    "IsPermissionManagement": false,
-    "IsTaggingOnly": false,
-    "IsWrite": false
-   },
-   "resource_types": [
-    "code-issues"
-   ],
-   "condition_keys": [],
-   "data_plane": null
-  },
-  "GetCodeScan": {
-   "access_level": "Read",
-   "flags": {
-    "IsList": false,
-    "IsPermissionManagement": false,
-    "IsTaggingOnly": false,
-    "IsWrite": false
-   },
-   "resource_types": [
-    "code-scans"
-   ],
-   "condition_keys": [],
-   "data_plane": null
-  },
-  "GetCollector": {
-   "access_level": "Read",
-   "flags": {
-    "IsList": false,
-    "IsPermissionManagement": false,
-    "IsTaggingOnly": false,
-    "IsWrite": false
-   },
-   "resource_types": [
-    "collectors"
-   ],
-   "condition_keys": [],
-   "data_plane": null
-  },
-  "GetCollectorDataAccessAuthorization": {
-   "access_level": "Read",
-   "flags": {
-    "IsList": false,
-    "IsPermissionManagement": false,
-    "IsTaggingOnly": false,
-    "IsWrite": false
-   },
-   "resource_types": [
-    "collectors"
-   ],
-   "condition_keys": [
-    "continuum:EnvironmentArn"
-   ],
-   "data_plane": null
-  },
-  "GetEnvironment": {
-   "access_level": "Read",
-   "flags": {
-    "IsList": false,
-    "IsPermissionManagement": false,
-    "IsTaggingOnly": false,
-    "IsWrite": false
-   },
-   "resource_types": [
-    "environments"
-   ],
-   "condition_keys": [],
-   "data_plane": null
-  },
-  "GetIntegration": {
-   "access_level": "Read",
-   "flags": {
-    "IsList": false,
-    "IsPermissionManagement": false,
-    "IsTaggingOnly": false,
-    "IsWrite": false
-   },
-   "resource_types": [
-    "integrations"
-   ],
-   "condition_keys": [],
-   "data_plane": null
-  },
-  "GetResourcePolicy": {
-   "access_level": "Read",
-   "flags": {
-    "IsList": false,
-    "IsPermissionManagement": false,
-    "IsTaggingOnly": false,
-    "IsWrite": false
-   },
-   "resource_types": [
-    "collectors"
-   ],
-   "condition_keys": [],
-   "data_plane": null
-  },
-  "ListAssociatedCollectors": {
-   "access_level": "List",
-   "flags": {
-    "IsList": true,
-    "IsPermissionManagement": false,
-    "IsTaggingOnly": false,
-    "IsWrite": false
-   },
-   "resource_types": [
-    "environments"
-   ],
-   "condition_keys": [],
-   "data_plane": null
-  },
-  "ListAssociatedEnvironments": {
-   "access_level": "List",
-   "flags": {
-    "IsList": true,
-    "IsPermissionManagement": false,
-    "IsTaggingOnly": false,
-    "IsWrite": false
-   },
-   "resource_types": [
-    "collectors"
-   ],
-   "condition_keys": [],
-   "data_plane": null
-  },
-  "ListCodeFindings": {
-   "access_level": "List",
-   "flags": {
-    "IsList": true,
-    "IsPermissionManagement": false,
-    "IsTaggingOnly": false,
-    "IsWrite": false
-   },
-   "resource_types": [
-    "environments"
-   ],
-   "condition_keys": [],
-   "data_plane": null
-  },
-  "ListCodeIssueArtifacts": {
-   "access_level": "List",
-   "flags": {
-    "IsList": true,
-    "IsPermissionManagement": false,
-    "IsTaggingOnly": false,
-    "IsWrite": false
-   },
-   "resource_types": [
-    "code-issues"
-   ],
-   "condition_keys": [],
-   "data_plane": null
-  },
-  "ListCodeIssues": {
-   "access_level": "List",
-   "flags": {
-    "IsList": true,
-    "IsPermissionManagement": false,
-    "IsTaggingOnly": false,
-    "IsWrite": false
-   },
-   "resource_types": [
-    "environments"
-   ],
-   "condition_keys": [],
-   "data_plane": null
-  },
-  "ListCodeScans": {
-   "access_level": "List",
-   "flags": {
-    "IsList": true,
-    "IsPermissionManagement": false,
-    "IsTaggingOnly": false,
-    "IsWrite": false
-   },
-   "resource_types": [
-    "environments"
-   ],
-   "condition_keys": [],
-   "data_plane": null
-  },
-  "ListCollectors": {
-   "access_level": "List",
-   "flags": {
-    "IsList": true,
-    "IsPermissionManagement": false,
-    "IsTaggingOnly": false,
-    "IsWrite": false
-   },
-   "resource_types": [
-    "collectors"
-   ],
-   "condition_keys": [],
-   "data_plane": null
-  },
-  "ListEnvironments": {
-   "access_level": "List",
-   "flags": {
-    "IsList": true,
-    "IsPermissionManagement": false,
-    "IsTaggingOnly": false,
-    "IsWrite": false
-   },
-   "resource_types": [
-    "environments"
-   ],
-   "condition_keys": [],
-   "data_plane": null
-  },
-  "ListIntegrations": {
-   "access_level": "List",
-   "flags": {
-    "IsList": true,
-    "IsPermissionManagement": false,
-    "IsTaggingOnly": false,
-    "IsWrite": false
-   },
-   "resource_types": [
-    "integrations"
-   ],
-   "condition_keys": [],
-   "data_plane": null
-  },
-  "PutResourcePolicy": {
-   "access_level": "Write",
-   "flags": {
-    "IsList": false,
-    "IsPermissionManagement": false,
-    "IsTaggingOnly": false,
-    "IsWrite": true
-   },
-   "resource_types": [
-    "collectors"
-   ],
-   "condition_keys": [],
-   "data_plane": null
-  },
-  "StartIntegrationAuthorization": {
+  "CreatePackageDecision": {
    "access_level": "Write",
    "flags": {
     "IsList": false,
@@ -433,9 +113,46 @@
    "condition_keys": [],
    "data_plane": null
   },
-  "UpdateCollector": {
+  "CreateSupplyChainPolicy": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "supply-chain-policy"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "data_plane": false
+  },
+  "CreateSupplyChainPolicyException": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "supply-chain-policy-exception"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "data_plane": false
+  },
+  "DeleteCollector": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -445,11 +162,580 @@
     "collectors"
    ],
    "condition_keys": [],
+   "data_plane": false
+  },
+  "DeleteEnvironment": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DeleteIntegration": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "integrations"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DeleteSupplyChainPolicy": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "supply-chain-policy"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DeleteSupplyChainPolicyException": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "supply-chain-policy-exception"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DisassociateCollector": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [
+    "continuum:CollectorArn"
+   ],
+   "data_plane": false
+  },
+  "GetCodeFinding": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "code-findings"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetCodeIssue": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "code-issues"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetCodeIssueArtifact": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "code-issues"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetCodeScan": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "code-scans"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetCollector": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "collectors"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetCollectorDataAccessAuthorization": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "collectors"
+   ],
+   "condition_keys": [
+    "continuum:EnvironmentArn"
+   ],
+   "data_plane": false
+  },
+  "GetEnvironment": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetIntegration": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "integrations"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetPackageDecision": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
    "data_plane": null
+  },
+  "GetResourcePolicy": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "collectors"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetSupplyChainManagedPolicy": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "supply-chain-managed-policy"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetSupplyChainPolicy": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "supply-chain-policy"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetSupplyChainPolicyException": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "supply-chain-policy-exception"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetVulnerability": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "ListAssociatedCollectors": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListAssociatedEnvironments": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "collectors"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListCodeFindings": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListCodeIssueArtifacts": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "code-issues"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListCodeIssues": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListCodeScans": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListCollectors": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "collectors"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListDecisionEvidence": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "ListEnvironments": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListIntegrations": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "integrations"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListPackageDecisions": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "ListSupplyChainPolicies": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "supply-chain-policy"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListSupplyChainPolicyExceptions": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "supply-chain-policy-exception"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListTagsForResource": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "supply-chain-policy",
+    "supply-chain-policy-exception"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "PutResourcePolicy": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "collectors"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "StartIntegrationAuthorization": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "TagResource": {
+   "access_level": "Tagging",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": true,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "supply-chain-policy",
+    "supply-chain-policy-exception"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "data_plane": false
+  },
+  "UntagResource": {
+   "access_level": "Tagging",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": true,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "supply-chain-policy",
+    "supply-chain-policy-exception"
+   ],
+   "condition_keys": [
+    "aws:TagKeys"
+   ],
+   "data_plane": false
+  },
+  "UpdateCollector": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "collectors"
+   ],
+   "condition_keys": [],
+   "data_plane": false
   },
   "UpdateEnvironment": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -462,11 +748,12 @@
    "condition_keys": [
     "continuum:RepositoryName"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "UpdateIntegration": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -476,7 +763,37 @@
     "integrations"
    ],
    "condition_keys": [],
-   "data_plane": null
+   "data_plane": false
+  },
+  "UpdateSupplyChainPolicy": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "supply-chain-policy"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "UpdateSupplyChainPolicyException": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "supply-chain-policy-exception"
+   ],
+   "condition_keys": [],
+   "data_plane": false
   }
  },
  "resources": {
@@ -497,9 +814,27 @@
   ],
   "integrations": [
    "arn:${Partition}:continuum:${Region}:${Account}:integrations/${IntegrationId}"
+  ],
+  "supply-chain-managed-policy": [
+   "arn:${Partition}:continuum:${Region}:${Account}:supply-chain-managed-policy/${ManagedPolicyId}"
+  ],
+  "supply-chain-policy": [
+   "arn:${Partition}:continuum:${Region}:${Account}:supply-chain-policy/${PolicyId}"
+  ],
+  "supply-chain-policy-exception": [
+   "arn:${Partition}:continuum:${Region}:${Account}:supply-chain-policy-exception/${PolicyExceptionId}"
   ]
  },
  "condition_keys": {
+  "aws:RequestTag/${TagKey}": [
+   "String"
+  ],
+  "aws:ResourceTag/${TagKey}": [
+   "String"
+  ],
+  "aws:TagKeys": [
+   "ArrayOfString"
+  ],
   "continuum:CollectorArn": [
    "ArrayOfARN"
   ],

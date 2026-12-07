@@ -16,6 +16,23 @@
    ],
    "data_plane": null
   },
+  "BatchGetOmniSloReport": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "omni-slo"
+   ],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": false
+  },
   "BatchGetServiceLevelIndicatorReport": {
    "access_level": "Read",
    "flags": {
@@ -53,6 +70,23 @@
    "resource_types": [],
    "condition_keys": [],
    "data_plane": null
+  },
+  "CompleteExperimentRun": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "experiment"
+   ],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": false
   },
   "CreateAccessGrant": {
    "access_level": "Permissions management",
@@ -139,6 +173,23 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "CreateExperiment": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": false
+  },
   "CreateIngestionEndpoint": {
    "access_level": "Write",
    "flags": {
@@ -166,6 +217,37 @@
    ],
    "data_plane": false
   },
+  "CreateLookup": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": false
+  },
+  "CreateOmniAgentAsset": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": null
+  },
   "CreateOmniDashboard": {
    "access_level": "Write",
    "flags": {
@@ -180,6 +262,24 @@
     "cloudwatch:HasAccessGrant"
    ],
    "data_plane": false
+  },
+  "CreateOmniSlo": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "omni-slo"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": null
   },
   "CreateOmniThread": {
    "access_level": "Write",
@@ -196,6 +296,19 @@
    "data_plane": null
   },
   "CreateOneTimeDeepLinkCode": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "CreateProvisioningRolesForOrganization": {
    "access_level": "Write",
    "flags": {
     "IsDataPlane": false,
@@ -422,6 +535,40 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "DeleteExperiment": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "experiment"
+   ],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": false
+  },
+  "DeleteExperimentRun": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "experiment"
+   ],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": false
+  },
   "DeleteIngestionEndpoint": {
    "access_level": "Write",
    "flags": {
@@ -468,9 +615,27 @@
    ],
    "data_plane": false
   },
+  "DeleteLookup": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "lookup"
+   ],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": false
+  },
   "DeleteMetricDataQueryDefinition": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -480,7 +645,7 @@
     "metric-query-definition"
    ],
    "condition_keys": [],
-   "data_plane": null
+   "data_plane": false
   },
   "DeleteMetricStream": {
    "access_level": "Write",
@@ -497,6 +662,22 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "DeleteOmniAgentAsset": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "omni-agent-asset"
+   ],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": null
+  },
   "DeleteOmniDashboard": {
    "access_level": "Write",
    "flags": {
@@ -508,6 +689,23 @@
    },
    "resource_types": [
     "omni-dashboard"
+   ],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": false
+  },
+  "DeleteOmniSlo": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "omni-slo"
    ],
    "condition_keys": [
     "cloudwatch:HasAccessGrant"
@@ -954,6 +1152,40 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "GetExperiment": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "experiment"
+   ],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": false
+  },
+  "GetExperimentRun": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "experiment"
+   ],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": false
+  },
   "GetIngestionEndpoint": {
    "access_level": "Read",
    "flags": {
@@ -1015,6 +1247,23 @@
    ],
    "data_plane": false
   },
+  "GetLookup": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "lookup"
+   ],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": false
+  },
   "GetMetricData": {
    "access_level": "Read",
    "flags": {
@@ -1035,6 +1284,7 @@
   "GetMetricDataQueryDefinition": {
    "access_level": "Read",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -1044,7 +1294,7 @@
     "metric-query-definition"
    ],
    "condition_keys": [],
-   "data_plane": null
+   "data_plane": false
   },
   "GetMetricStatistics": {
    "access_level": "Read",
@@ -1087,6 +1337,18 @@
    "condition_keys": [],
    "data_plane": true
   },
+  "GetMonitoringAssessment": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": null
+  },
   "GetOTelEnrichment": {
    "access_level": "Read",
    "flags": {
@@ -1100,6 +1362,22 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "GetOmniAgentAsset": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "omni-agent-asset"
+   ],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": null
+  },
   "GetOmniDashboard": {
    "access_level": "Read",
    "flags": {
@@ -1111,6 +1389,23 @@
    },
    "resource_types": [
     "omni-dashboard"
+   ],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": false
+  },
+  "GetOmniSlo": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "omni-slo"
    ],
    "condition_keys": [
     "cloudwatch:HasAccessGrant"
@@ -1446,6 +1741,21 @@
    ],
    "data_plane": false
   },
+  "ListAnomalies": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": false
+  },
   "ListDashboards": {
    "access_level": "List",
    "flags": {
@@ -1499,6 +1809,38 @@
    "condition_keys": [],
    "data_plane": null
   },
+  "ListExperimentRuns": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "experiment"
+   ],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": false
+  },
+  "ListExperiments": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": false
+  },
   "ListIngestionEndpoints": {
    "access_level": "List",
    "flags": {
@@ -1511,7 +1853,38 @@
    "condition_keys": [],
    "data_plane": null
   },
+  "ListIntegrationTargets": {
+   "access_level": "List",
+   "flags": {
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "integration"
+   ],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": null
+  },
   "ListIntegrations": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": false
+  },
+  "ListLookups": {
    "access_level": "List",
    "flags": {
     "IsDataPlane": false,
@@ -1546,6 +1919,7 @@
   "ListMetricDataQueryDefinitions": {
    "access_level": "List",
    "flags": {
+    "IsDataPlane": false,
     "IsList": true,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -1553,7 +1927,7 @@
    },
    "resource_types": [],
    "condition_keys": [],
-   "data_plane": null
+   "data_plane": false
   },
   "ListMetricStreams": {
    "access_level": "List",
@@ -1585,7 +1959,75 @@
    ],
    "data_plane": true
   },
+  "ListMonitoringAssessmentResults": {
+   "access_level": "List",
+   "flags": {
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "ListMonitoringAssessments": {
+   "access_level": "List",
+   "flags": {
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "ListObservations": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": false
+  },
+  "ListOmniAgentAssets": {
+   "access_level": "List",
+   "flags": {
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": null
+  },
   "ListOmniDashboards": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": false
+  },
+  "ListOmniSlos": {
    "access_level": "List",
    "flags": {
     "IsDataPlane": false,
@@ -1696,9 +2138,12 @@
     "alarm-mute-rule",
     "dashboard",
     "dataset",
+    "experiment",
     "insight-rule",
+    "lookup",
     "metric-query-definition",
     "metric-stream",
+    "omni-slo",
     "service",
     "slo"
    ],
@@ -1710,7 +2155,6 @@
   "ListTelemetryFields": {
    "access_level": "List",
    "flags": {
-    "IsDataPlane": false,
     "IsList": true,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -1720,7 +2164,7 @@
    "condition_keys": [
     "cloudwatch:HasAccessGrant"
    ],
-   "data_plane": false
+   "data_plane": null
   },
   "ListTelemetryQuerySessions": {
    "access_level": "List",
@@ -1819,6 +2263,23 @@
    "condition_keys": [
     "aws:RequestTag/${TagKey}",
     "aws:TagKeys"
+   ],
+   "data_plane": false
+  },
+  "PutExperimentRunResults": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "experiment"
+   ],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
    ],
    "data_plane": false
   },
@@ -1934,6 +2395,7 @@
   "PutMetricDataQueryDefinition": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -1946,7 +2408,7 @@
     "aws:RequestTag/${TagKey}",
     "aws:TagKeys"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "PutMetricStream": {
    "access_level": "Write",
@@ -1997,6 +2459,7 @@
   "PutRecords": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -2006,7 +2469,7 @@
    "condition_keys": [
     "cloudwatch:HasAccessGrant"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "QueryTraces": {
    "access_level": "Write",
@@ -2050,6 +2513,23 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "StartExperimentRun": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "experiment"
+   ],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": false
+  },
   "StartMetricStreams": {
    "access_level": "Write",
    "flags": {
@@ -2064,6 +2544,18 @@
    ],
    "condition_keys": [],
    "data_plane": false
+  },
+  "StartMonitoringAssessment": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": null
   },
   "StartOTelEnrichment": {
    "access_level": "Write",
@@ -2116,6 +2608,23 @@
     "IsWrite": true
    },
    "resource_types": [],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": false
+  },
+  "StopExperimentRun": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "experiment"
+   ],
    "condition_keys": [
     "cloudwatch:HasAccessGrant"
    ],
@@ -2194,6 +2703,7 @@
   "SubmitFeedback": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -2203,7 +2713,7 @@
    "condition_keys": [
     "cloudwatch:HasAccessGrant"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "TagResource": {
    "access_level": "Tagging",
@@ -2219,9 +2729,12 @@
     "alarm-mute-rule",
     "dashboard",
     "dataset",
+    "experiment",
     "insight-rule",
+    "lookup",
     "metric-query-definition",
     "metric-stream",
+    "omni-slo",
     "service",
     "slo"
    ],
@@ -2246,9 +2759,12 @@
     "alarm-mute-rule",
     "dashboard",
     "dataset",
+    "experiment",
     "insight-rule",
+    "lookup",
     "metric-query-definition",
     "metric-stream",
+    "omni-slo",
     "service",
     "slo"
    ],
@@ -2322,6 +2838,23 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "UpdateExperiment": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "experiment"
+   ],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": false
+  },
   "UpdateIngestionEndpoint": {
    "access_level": "Write",
    "flags": {
@@ -2353,6 +2886,23 @@
    ],
    "data_plane": false
   },
+  "UpdateLookup": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "lookup"
+   ],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": false
+  },
   "UpdateOTelEnrichment": {
    "access_level": "Write",
    "flags": {
@@ -2366,6 +2916,22 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "UpdateOmniAgentAsset": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "omni-agent-asset"
+   ],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": null
+  },
   "UpdateOmniDashboard": {
    "access_level": "Write",
    "flags": {
@@ -2377,6 +2943,23 @@
    },
    "resource_types": [
     "omni-dashboard"
+   ],
+   "condition_keys": [
+    "cloudwatch:HasAccessGrant"
+   ],
+   "data_plane": false
+  },
+  "UpdateOmniSlo": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "omni-slo"
    ],
    "condition_keys": [
     "cloudwatch:HasAccessGrant"
@@ -2500,6 +3083,9 @@
   "domain": [
    "arn:${Partition}:cloudwatch:${Region}:${Account}:domain/${DomainId}"
   ],
+  "experiment": [
+   "arn:${Partition}:cloudwatch:${Region}:${Account}:experiment/${ExperimentId}"
+  ],
   "ingestion-endpoint": [
    "arn:${Partition}:cloudwatch:${Region}:${Account}:ingestion-endpoint/${IngestionEndpointName}/${IngestionEndpointId}"
   ],
@@ -2509,14 +3095,23 @@
   "integration": [
    "arn:${Partition}:cloudwatch:${Region}:${Account}:integration/${IntegrationId}"
   ],
+  "lookup": [
+   "arn:${Partition}:cloudwatch:${Region}:${Account}:lookup/${LookupName}/${LookupId}"
+  ],
   "metric-query-definition": [
    "arn:${Partition}:cloudwatch:${Region}:${Account}:metric-query-definition/${MetricDataQueryDefinitionId}"
   ],
   "metric-stream": [
    "arn:${Partition}:cloudwatch:${Region}:${Account}:metric-stream/${MetricStreamName}"
   ],
+  "omni-agent-asset": [
+   "arn:${Partition}:cloudwatch:${Region}:${Account}:omni-agent-asset/${AssetId}"
+  ],
   "omni-dashboard": [
    "arn:${Partition}:cloudwatch:${Region}:${Account}:omni-dashboard/${DashboardId}"
+  ],
+  "omni-slo": [
+   "arn:${Partition}:cloudwatch:${Region}:${Account}:omni-slo/${SloId}"
   ],
   "organization-access-grant": [
    "arn:${Partition}:cloudwatch:${Region}:${Account}:organization-access-grant/${GrantId}"

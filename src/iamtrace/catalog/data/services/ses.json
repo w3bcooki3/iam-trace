@@ -594,8 +594,7 @@
     "tenant"
    ],
    "condition_keys": [
-    "aws:RequestTag/${TagKey}",
-    "aws:TagKeys",
+    "aws:ResourceTag/${TagKey}",
     "ses:ApiVersion"
    ],
    "data_plane": false
@@ -2481,6 +2480,7 @@
     "mailmanager-rule-set",
     "mailmanager-smtp-relay",
     "mailmanager-traffic-policy",
+    "multi-region-endpoint",
     "template",
     "tenant"
    ],
@@ -2566,6 +2566,21 @@
    "data_plane": false
   },
   "PutAccountDedicatedIpWarmupAttributes": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "ses:ApiVersion"
+   ],
+   "data_plane": false
+  },
+  "PutAccountDeliveryAttributes": {
    "access_level": "Write",
    "flags": {
     "IsDataPlane": false,
@@ -3078,6 +3093,7 @@
   "SendBulkTemplatedEmail": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": true,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -3095,7 +3111,7 @@
     "ses:FromDisplayName",
     "ses:Recipients"
    ],
-   "data_plane": null
+   "data_plane": true
   },
   "SendCustomVerificationEmail": {
    "access_level": "Write",
@@ -3406,6 +3422,7 @@
     "mailmanager-rule-set",
     "mailmanager-smtp-relay",
     "mailmanager-traffic-policy",
+    "multi-region-endpoint",
     "template",
     "tenant"
    ],
@@ -3472,6 +3489,7 @@
     "mailmanager-rule-set",
     "mailmanager-smtp-relay",
     "mailmanager-traffic-policy",
+    "multi-region-endpoint",
     "template",
     "tenant"
    ],

@@ -82,6 +82,23 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "CreateRoleAssociation": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "expressConfiguration"
+   ],
+   "condition_keys": [
+    "redshift-serverless:roleType"
+   ],
+   "data_plane": false
+  },
   "CreateScheduledAction": {
    "access_level": "Write",
    "flags": {
@@ -162,6 +179,20 @@
    ],
    "data_plane": false
   },
+  "DbConnect": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "expressConfiguration"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
   "DeleteCustomDomainAssociation": {
    "access_level": "Write",
    "flags": {
@@ -218,6 +249,23 @@
    },
    "resource_types": [],
    "condition_keys": [],
+   "data_plane": false
+  },
+  "DeleteRoleAssociation": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "expressConfiguration"
+   ],
+   "condition_keys": [
+    "redshift-serverless:roleType"
+   ],
    "data_plane": false
   },
   "DeleteScheduledAction": {
@@ -311,6 +359,7 @@
     "IsWrite": true
    },
    "resource_types": [
+    "expressConfiguration",
     "workgroup"
    ],
    "condition_keys": [],
@@ -343,6 +392,19 @@
    "resource_types": [
     "endpointAccess"
    ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetExpressConfiguration": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
    "condition_keys": [],
    "data_plane": false
   },
@@ -635,6 +697,21 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "ListRoleAssociations": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "expressConfiguration"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "ListScheduledActions": {
    "access_level": "List",
    "flags": {
@@ -701,6 +778,7 @@
     "IsWrite": false
    },
    "resource_types": [
+    "expressConfiguration",
     "namespace",
     "workgroup"
    ],
@@ -833,6 +911,7 @@
     "IsWrite": true
    },
    "resource_types": [
+    "expressConfiguration",
     "namespace",
     "recoveryPoint",
     "snapshot",
@@ -855,6 +934,7 @@
     "IsWrite": true
    },
    "resource_types": [
+    "expressConfiguration",
     "namespace",
     "recoveryPoint",
     "snapshot",
@@ -906,6 +986,19 @@
    "resource_types": [
     "endpointAccess"
    ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "UpdateExpressConfiguration": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
    "condition_keys": [],
    "data_plane": false
   },
@@ -1013,6 +1106,9 @@
   "endpointAccess": [
    "arn:${Partition}:redshift-serverless:${Region}:${Account}:managedvpcendpoint/${EndpointAccessId}"
   ],
+  "expressConfiguration": [
+   "arn:${Partition}:redshift-serverless:${Region}:${Account}:workgroup/express/express-default"
+  ],
   "managed-workgroup": [
    "arn:${Partition}:redshift-serverless:${Region}:${Account}:managed-workgroup/${ManagedWorkgroupName}"
   ],
@@ -1049,6 +1145,9 @@
    "String"
   ],
   "redshift-serverless:recoveryPointId": [
+   "String"
+  ],
+  "redshift-serverless:roleType": [
    "String"
   ],
   "redshift-serverless:snapshotId": [

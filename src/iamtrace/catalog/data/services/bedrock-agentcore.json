@@ -47,6 +47,21 @@
    "condition_keys": [],
    "data_plane": null
   },
+  "AuthorizePaymentIntent": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": true,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "payment-manager"
+   ],
+   "condition_keys": [],
+   "data_plane": true
+  },
   "BatchCreateMemoryRecords": {
    "access_level": "Write",
    "flags": {
@@ -112,6 +127,36 @@
     "bedrock-agentcore:namespace",
     "bedrock-agentcore:sourceNamespace"
    ],
+   "data_plane": true
+  },
+  "CancelPaymentIntent": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": true,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "payment-manager"
+   ],
+   "condition_keys": [],
+   "data_plane": true
+  },
+  "CapturePaymentIntent": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": true,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "payment-manager"
+   ],
+   "condition_keys": [],
    "data_plane": true
   },
   "CompleteResourceTokenAuth": {
@@ -265,6 +310,21 @@
     "aws:TagKeys"
    ],
    "data_plane": false
+  },
+  "CreateBuyerApprovalUrl": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": true,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "payment-manager"
+   ],
+   "condition_keys": [],
+   "data_plane": true
   },
   "CreateCapacityProvider": {
    "access_level": "Write",
@@ -583,6 +643,21 @@
    "data_plane": false
   },
   "CreatePaymentInstrument": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": true,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "payment-manager"
+   ],
+   "condition_keys": [],
+   "data_plane": true
+  },
+  "CreatePaymentIntent": {
    "access_level": "Write",
    "flags": {
     "IsDataPlane": true,
@@ -918,6 +993,21 @@
    ],
    "condition_keys": [],
    "data_plane": false
+  },
+  "DeleteDatasetGeneration": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": true,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "dataset"
+   ],
+   "condition_keys": [],
+   "data_plane": true
   },
   "DeleteEvaluator": {
    "access_level": "Write",
@@ -1391,6 +1481,34 @@
    "condition_keys": [],
    "data_plane": true
   },
+  "GetAgentInsight": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": true,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": true
+  },
+  "GetAgentInsightStore": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "agent-insight-store"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "GetAgentRuntime": {
    "access_level": "Read",
    "flags": {
@@ -1604,6 +1722,21 @@
    ],
    "condition_keys": [],
    "data_plane": false
+  },
+  "GetDatasetGeneration": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": true,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "dataset"
+   ],
+   "condition_keys": [],
+   "data_plane": true
   },
   "GetEvaluator": {
    "access_level": "Read",
@@ -1839,6 +1972,21 @@
    "data_plane": true
   },
   "GetPaymentInstrumentBalance": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": true,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "payment-manager"
+   ],
+   "condition_keys": [],
+   "data_plane": true
+  },
+  "GetPaymentIntent": {
    "access_level": "Read",
    "flags": {
     "IsDataPlane": true,
@@ -2199,6 +2347,21 @@
    ],
    "data_plane": true
   },
+  "InitiatePaymentIntent": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": true,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "payment-manager"
+   ],
+   "condition_keys": [],
+   "data_plane": true
+  },
   "InvokeAgentRuntime": {
    "access_level": "Write",
    "flags": {
@@ -2209,6 +2372,8 @@
     "IsWrite": true
    },
    "resource_types": [
+    "harness",
+    "harness-endpoint",
     "runtime",
     "runtime-endpoint"
    ],
@@ -2225,6 +2390,8 @@
     "IsWrite": true
    },
    "resource_types": [
+    "harness",
+    "harness-endpoint",
     "runtime",
     "runtime-endpoint"
    ],
@@ -2240,6 +2407,8 @@
     "IsWrite": true
    },
    "resource_types": [
+    "harness",
+    "harness-endpoint",
     "runtime",
     "runtime-endpoint"
    ],
@@ -2411,6 +2580,32 @@
    "resource_types": [
     "memory"
    ],
+   "condition_keys": [],
+   "data_plane": true
+  },
+  "ListAgentInsightStores": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListAgentInsights": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": true,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
    "condition_keys": [],
    "data_plane": true
   },
@@ -2631,6 +2826,21 @@
    ],
    "condition_keys": [],
    "data_plane": false
+  },
+  "ListDatasetGenerations": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": true,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "dataset"
+   ],
+   "condition_keys": [],
+   "data_plane": true
   },
   "ListDatasetVersions": {
    "access_level": "List",
@@ -3251,6 +3461,20 @@
    ],
    "data_plane": null
   },
+  "QuarantineAgentRuntime": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "runtime"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
   "ResetTokenVaultKeyMaterial": {
    "access_level": "Write",
    "flags": {
@@ -3284,6 +3508,21 @@
     "bedrock-agentcore:strategyId"
    ],
    "data_plane": true
+  },
+  "RotatePaymentConnectorCredentials": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "payment-manager"
+   ],
+   "condition_keys": [],
+   "data_plane": false
   },
   "SaveBrowserSessionProfile": {
    "access_level": "Write",
@@ -3377,6 +3616,20 @@
    ],
    "condition_keys": [],
    "data_plane": true
+  },
+  "StartDatasetGeneration": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "dataset"
+   ],
+   "condition_keys": [],
+   "data_plane": null
   },
   "StartMemoryExtractionJob": {
    "access_level": "Write",
@@ -3554,6 +3807,20 @@
    ],
    "data_plane": false
   },
+  "UnquarantineAgentRuntime": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "runtime"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
   "UntagResource": {
    "access_level": "Tagging",
    "flags": {
@@ -3603,6 +3870,34 @@
    ],
    "condition_keys": [],
    "data_plane": true
+  },
+  "UpdateAgentInsight": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": true,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": true
+  },
+  "UpdateAgentInsightStore": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "agent-insight-store"
+   ],
+   "condition_keys": [],
+   "data_plane": false
   },
   "UpdateAgentRuntime": {
    "access_level": "Write",
@@ -4057,6 +4352,9 @@
  "resources": {
   "ab-test": [
    "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:ab-test/${ABTestId}"
+  ],
+  "agent-insight-store": [
+   "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:agent-insight-store/${AgentInsightStoreId}"
   ],
   "apikeycredentialprovider": [
    "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:token-vault/${TokenVaultId}/apikeycredentialprovider/${Name}"
