@@ -263,7 +263,38 @@
     "IsWrite": true
    },
    "resource_types": [
-    "service"
+    "service",
+    "test-template"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "CreateTestTemplate": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "test-template"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "CreateTestTemplateVersion": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "test-template"
    ],
    "condition_keys": [],
    "data_plane": false
@@ -524,6 +555,21 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "DeleteTestTemplate": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "test-template"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "DeleteUserJourney": {
    "access_level": "Write",
    "flags": {
@@ -747,6 +793,34 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "GetResilienceScore": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "service"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetScoringConfiguration": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "GetService": {
    "access_level": "Read",
    "flags": {
@@ -816,7 +890,9 @@
     "IsTaggingOnly": false,
     "IsWrite": false
    },
-   "resource_types": [],
+   "resource_types": [
+    "test-template"
+   ],
    "condition_keys": [],
    "data_plane": false
   },
@@ -1290,6 +1366,21 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "ListServiceScoreEvents": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "service"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "ListServiceTopologyEdges": {
    "access_level": "Read",
    "flags": {
@@ -1390,7 +1481,8 @@
     "recommendation-template",
     "resiliency-policy",
     "service",
-    "system"
+    "system",
+    "test-template"
    ],
    "condition_keys": [],
    "data_plane": false
@@ -1500,6 +1592,21 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "ListTestTemplateVersions": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "test-template"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "ListTestTemplates": {
    "access_level": "Read",
    "flags": {
@@ -1585,6 +1692,19 @@
    "resource_types": [
     "application"
    ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "PutScoringConfiguration": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
    "condition_keys": [],
    "data_plane": false
   },
@@ -1770,7 +1890,8 @@
     "recommendation-template",
     "resiliency-policy",
     "service",
-    "system"
+    "system",
+    "test-template"
    ],
    "condition_keys": [
     "aws:RequestTag/${TagKey}",
@@ -1794,7 +1915,8 @@
     "recommendation-template",
     "resiliency-policy",
     "service",
-    "system"
+    "system",
+    "test-template"
    ],
    "condition_keys": [
     "aws:TagKeys"
@@ -1994,6 +2116,21 @@
    },
    "resource_types": [
     "service"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "UpdateTestTemplate": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "test-template"
    ],
    "condition_keys": [],
    "data_plane": false

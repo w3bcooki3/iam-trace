@@ -154,6 +154,21 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "DeleteFunction": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "function"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "DeleteLiveSource": {
    "access_level": "Write",
    "flags": {
@@ -350,6 +365,21 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "GetFunction": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "function"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "GetPlaybackConfiguration": {
    "access_level": "Read",
    "flags": {
@@ -399,6 +429,19 @@
    "flags": {
     "IsDataPlane": false,
     "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListFunctions": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
     "IsWrite": false
@@ -472,6 +515,7 @@
    },
    "resource_types": [
     "channel",
+    "function",
     "liveSource",
     "playbackConfiguration",
     "sourceLocation",
@@ -506,6 +550,22 @@
     "channel"
    ],
    "condition_keys": [],
+   "data_plane": false
+  },
+  "PutFunction": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
    "data_plane": false
   },
   "PutPlaybackConfiguration": {
@@ -565,6 +625,7 @@
    },
    "resource_types": [
     "channel",
+    "function",
     "liveSource",
     "playbackConfiguration",
     "sourceLocation",
@@ -587,6 +648,7 @@
    },
    "resource_types": [
     "channel",
+    "function",
     "liveSource",
     "playbackConfiguration",
     "sourceLocation",
@@ -676,6 +738,9 @@
  "resources": {
   "channel": [
    "arn:${Partition}:mediatailor:${Region}:${Account}:channel/${ChannelName}"
+  ],
+  "function": [
+   "arn:${Partition}:mediatailor:${Region}:${Account}:function/${FunctionId}"
   ],
   "liveSource": [
    "arn:${Partition}:mediatailor:${Region}:${Account}:liveSource/${SourceLocationName}/${LiveSourceName}"

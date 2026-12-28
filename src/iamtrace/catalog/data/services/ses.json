@@ -202,6 +202,7 @@
    },
    "resource_types": [
     "configuration-set",
+    "contact-list",
     "dedicated-ip-pool",
     "mailmanager-archive"
    ],
@@ -335,6 +336,24 @@
    "condition_keys": [
     "aws:RequestTag/${TagKey}",
     "aws:TagKeys",
+    "ses:ApiVersion"
+   ],
+   "data_plane": false
+  },
+  "CreateDnsSetupUrl": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "identity"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
     "ses:ApiVersion"
    ],
    "data_plane": false
@@ -594,8 +613,7 @@
     "tenant"
    ],
    "condition_keys": [
-    "aws:RequestTag/${TagKey}",
-    "aws:TagKeys",
+    "aws:ResourceTag/${TagKey}",
     "ses:ApiVersion"
    ],
    "data_plane": false
@@ -1327,7 +1345,7 @@
   "GetArchiveMessageContent": {
    "access_level": "Read",
    "flags": {
-    "IsDataPlane": false,
+    "IsDataPlane": true,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -1337,7 +1355,7 @@
     "mailmanager-archive"
    ],
    "condition_keys": [],
-   "data_plane": false
+   "data_plane": true
   },
   "GetArchiveSearch": {
    "access_level": "Read",
@@ -1677,6 +1695,21 @@
    ],
    "data_plane": false
   },
+  "GetHealth": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "ses:ApiVersion"
+   ],
+   "data_plane": false
+  },
   "GetIdentityDkimAttributes": {
    "access_level": "Read",
    "flags": {
@@ -1825,6 +1858,25 @@
    },
    "resource_types": [
     "multi-region-endpoint"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "ses:ApiVersion"
+   ],
+   "data_plane": false
+  },
+  "GetRecommendation": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "identity",
+    "tenant"
    ],
    "condition_keys": [
     "aws:ResourceTag/${TagKey}",
@@ -2358,6 +2410,25 @@
    ],
    "data_plane": false
   },
+  "ListRecommendationEvents": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "identity",
+    "tenant"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "ses:ApiVersion"
+   ],
+   "data_plane": false
+  },
   "ListRecommendations": {
    "access_level": "Read",
    "flags": {
@@ -2481,6 +2552,7 @@
     "mailmanager-rule-set",
     "mailmanager-smtp-relay",
     "mailmanager-traffic-policy",
+    "multi-region-endpoint",
     "template",
     "tenant"
    ],
@@ -2566,6 +2638,21 @@
    "data_plane": false
   },
   "PutAccountDedicatedIpWarmupAttributes": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "ses:ApiVersion"
+   ],
+   "data_plane": false
+  },
+  "PutAccountDeliveryAttributes": {
    "access_level": "Write",
    "flags": {
     "IsDataPlane": false,
@@ -3078,6 +3165,7 @@
   "SendBulkTemplatedEmail": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": true,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -3095,7 +3183,7 @@
     "ses:FromDisplayName",
     "ses:Recipients"
    ],
-   "data_plane": null
+   "data_plane": true
   },
   "SendCustomVerificationEmail": {
    "access_level": "Write",
@@ -3122,6 +3210,7 @@
   "SendEmail": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": true,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -3141,11 +3230,12 @@
     "ses:Recipients",
     "ses:TenantName"
    ],
-   "data_plane": null
+   "data_plane": true
   },
   "SendRawEmail": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": true,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -3162,7 +3252,7 @@
     "ses:FromDisplayName",
     "ses:Recipients"
    ],
-   "data_plane": null
+   "data_plane": true
   },
   "SendTemplatedEmail": {
    "access_level": "Write",
@@ -3406,6 +3496,7 @@
     "mailmanager-rule-set",
     "mailmanager-smtp-relay",
     "mailmanager-traffic-policy",
+    "multi-region-endpoint",
     "template",
     "tenant"
    ],
@@ -3472,6 +3563,7 @@
     "mailmanager-rule-set",
     "mailmanager-smtp-relay",
     "mailmanager-traffic-policy",
+    "multi-region-endpoint",
     "template",
     "tenant"
    ],
@@ -3521,7 +3613,8 @@
     "IsWrite": true
    },
    "resource_types": [
-    "configuration-set"
+    "configuration-set",
+    "contact-list"
    ],
    "condition_keys": [
     "aws:ResourceTag/${TagKey}",
@@ -3712,6 +3805,25 @@
    },
    "resource_types": [],
    "condition_keys": [
+    "ses:ApiVersion"
+   ],
+   "data_plane": false
+  },
+  "UpdateRecommendation": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "identity",
+    "tenant"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
     "ses:ApiVersion"
    ],
    "data_plane": false

@@ -2,6 +2,22 @@
  "prefix": "rds",
  "name": "RDS",
  "actions": {
+  "AddDBClusterToDBClusterGroup": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "cluster",
+    "cluster-group"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "AddRoleToDBCluster": {
    "access_level": "Write",
    "flags": {
@@ -47,6 +63,19 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "AddTagsToDataGroup": {
+   "access_level": "Tagging",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": true,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "AddTagsToResource": {
    "access_level": "Tagging",
    "flags": {
@@ -58,12 +87,17 @@
    },
    "resource_types": [
     "auto-backup",
+    "branch",
     "cev",
     "cluster",
     "cluster-auto-backup",
     "cluster-endpoint",
+    "cluster-group",
+    "cluster-group-auto-backup",
+    "cluster-group-snapshot",
     "cluster-pg",
     "cluster-snapshot",
+    "data-group",
     "db",
     "db-capacity-reservation",
     "deployment",
@@ -312,6 +346,26 @@
    ],
    "data_plane": false
   },
+  "CreateBranch": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "branch",
+    "cluster"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "rds:req-tag/${TagKey}"
+   ],
+   "data_plane": false
+  },
   "CreateCustomDBEngineVersion": {
    "access_level": "Write",
    "flags": {
@@ -377,6 +431,7 @@
     "rds:Piops",
     "rds:StorageEncrypted",
     "rds:StorageSize",
+    "rds:VpcNetworkingEnabled",
     "rds:req-tag/${TagKey}"
    ],
    "data_plane": false
@@ -398,6 +453,62 @@
     "aws:RequestTag/${TagKey}",
     "aws:TagKeys",
     "rds:EndpointType",
+    "rds:req-tag/${TagKey}"
+   ],
+   "data_plane": false
+  },
+  "CreateDBClusterGroup": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "cluster-group"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "rds:BackupRetentionPeriod",
+    "rds:DeletionProtection",
+    "rds:req-tag/${TagKey}"
+   ],
+   "data_plane": false
+  },
+  "CreateDBClusterGroupAutomatedBackup": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "cluster-group-auto-backup"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "CreateDBClusterGroupSnapshot": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "cluster-group",
+    "cluster-group-snapshot"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
     "rds:req-tag/${TagKey}"
    ],
    "data_plane": false
@@ -628,6 +739,25 @@
    ],
    "data_plane": false
   },
+  "CreateDataGroup": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "cluster"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "rds:req-tag/${TagKey}"
+   ],
+   "data_plane": false
+  },
   "CreateEventSubscription": {
    "access_level": "Write",
    "flags": {
@@ -762,6 +892,22 @@
    ],
    "data_plane": false
   },
+  "DeleteBranch": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "branch",
+    "cluster"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "DeleteCustomDBEngineVersion": {
    "access_level": "Write",
    "flags": {
@@ -819,6 +965,51 @@
    },
    "resource_types": [
     "cluster-endpoint"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DeleteDBClusterGroup": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "cluster-group"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DeleteDBClusterGroupAutomatedBackup": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "cluster-group-auto-backup"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DeleteDBClusterGroupSnapshot": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "cluster-group-snapshot"
    ],
    "condition_keys": [],
    "data_plane": false
@@ -988,6 +1179,21 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "DeleteDataGroup": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "cluster"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "DeleteEventSubscription": {
    "access_level": "Write",
    "flags": {
@@ -1110,6 +1316,22 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "DescribeBranches": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "branch",
+    "cluster"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "DescribeCertificates": {
    "access_level": "List",
    "flags": {
@@ -1185,6 +1407,67 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "DescribeDBClusterGroupAutomatedBackupMembers": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "cluster-group-auto-backup"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DescribeDBClusterGroupAutomatedBackups": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "cluster-group-auto-backup"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DescribeDBClusterGroupSnapshots": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "cluster-group",
+    "cluster-group-snapshot"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DescribeDBClusterGroups": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "cluster-group"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "DescribeDBClusterParameterGroups": {
    "access_level": "List",
    "flags": {
@@ -1216,6 +1499,21 @@
    "data_plane": false
   },
   "DescribeDBClusterSnapshotAttributes": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "cluster-snapshot"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DescribeDBClusterSnapshotDataGroups": {
    "access_level": "List",
    "flags": {
     "IsDataPlane": false,
@@ -1531,6 +1829,37 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "DescribeDataGroupRestoreWindows": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "cluster",
+    "cluster-auto-backup"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DescribeDataGroups": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "cluster"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "DescribeEngineDefaultClusterParameters": {
    "access_level": "List",
    "flags": {
@@ -1756,6 +2085,18 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "DescribeSchemas": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": null
+  },
   "DescribeSourceRegions": {
    "access_level": "List",
    "flags": {
@@ -1815,6 +2156,36 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "DisableInternetAccessGateway": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "cluster"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DisableVpcNetworking": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "cluster"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "DownloadCompleteDBLogFile": {
    "access_level": "Read",
    "flags": {
@@ -1845,6 +2216,36 @@
    "data_plane": false
   },
   "EnableHttpEndpoint": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "cluster"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "EnableInternetAccessGateway": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "cluster"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "EnableVpcNetworking": {
    "access_level": "Write",
    "flags": {
     "IsDataPlane": false,
@@ -1902,12 +2303,17 @@
    },
    "resource_types": [
     "auto-backup",
+    "branch",
     "cev",
     "cluster",
     "cluster-auto-backup",
     "cluster-endpoint",
+    "cluster-group",
+    "cluster-group-auto-backup",
+    "cluster-group-snapshot",
     "cluster-pg",
     "cluster-snapshot",
+    "data-group",
     "db",
     "db-capacity-reservation",
     "es",
@@ -2015,7 +2421,8 @@
     "cluster",
     "cluster-pg",
     "og",
-    "pg"
+    "pg",
+    "subgrp"
    ],
    "condition_keys": [
     "rds:DatabaseClass",
@@ -2038,6 +2445,25 @@
     "cluster-endpoint"
    ],
    "condition_keys": [],
+   "data_plane": false
+  },
+  "ModifyDBClusterGroup": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "cluster-group"
+   ],
+   "condition_keys": [
+    "rds:BackupRetentionPeriod",
+    "rds:DeletionProtection",
+    "rds:EngineVersion"
+   ],
    "data_plane": false
   },
   "ModifyDBClusterParameterGroup": {
@@ -2226,6 +2652,21 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "ModifyDataGroup": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "cluster"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "ModifyEventSubscription": {
    "access_level": "Write",
    "flags": {
@@ -2315,6 +2756,21 @@
     "rds:ManageMasterUserPassword",
     "rds:TenantDatabaseName"
    ],
+   "data_plane": false
+  },
+  "MoveDataGroup": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "cluster"
+   ],
+   "condition_keys": [],
    "data_plane": false
   },
   "PromoteReadReplica": {
@@ -2427,6 +2883,22 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "RemoveDBClusterFromDBClusterGroup": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "cluster",
+    "cluster-group"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "RemoveFromGlobalCluster": {
    "access_level": "Write",
    "flags": {
@@ -2488,6 +2960,18 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "RemoveTagsFromDataGroup": {
+   "access_level": "Tagging",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": true,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": null
+  },
   "RemoveTagsFromResource": {
    "access_level": "Tagging",
    "flags": {
@@ -2499,12 +2983,17 @@
    },
    "resource_types": [
     "auto-backup",
+    "branch",
     "cev",
     "cluster",
     "cluster-auto-backup",
     "cluster-endpoint",
+    "cluster-group",
+    "cluster-group-auto-backup",
+    "cluster-group-snapshot",
     "cluster-pg",
     "cluster-snapshot",
+    "data-group",
     "db",
     "db-capacity-reservation",
     "deployment",
@@ -2583,6 +3072,7 @@
     "rds:DatabaseName",
     "rds:ManageMasterUserPassword",
     "rds:StorageEncrypted",
+    "rds:VpcNetworkingEnabled",
     "rds:req-tag/${TagKey}"
    ],
    "data_plane": false
@@ -2598,6 +3088,7 @@
    },
    "resource_types": [
     "cluster",
+    "cluster-group-snapshot",
     "cluster-pg",
     "cluster-snapshot",
     "og",
@@ -2610,6 +3101,48 @@
     "rds:DatabaseClass",
     "rds:Piops",
     "rds:StorageSize",
+    "rds:VpcNetworkingEnabled",
+    "rds:req-tag/${TagKey}"
+   ],
+   "data_plane": false
+  },
+  "RestoreDBClusterGroupFromSnapshot": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "cluster-group",
+    "cluster-group-snapshot"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "rds:DeletionProtection",
+    "rds:req-tag/${TagKey}"
+   ],
+   "data_plane": null
+  },
+  "RestoreDBClusterGroupToPointInTime": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "cluster-group",
+    "cluster-group-auto-backup"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "rds:DeletionProtection",
     "rds:req-tag/${TagKey}"
    ],
    "data_plane": false
@@ -2626,6 +3159,7 @@
    "resource_types": [
     "cluster",
     "cluster-auto-backup",
+    "cluster-group-auto-backup",
     "cluster-pg",
     "og",
     "subgrp"
@@ -2636,6 +3170,7 @@
     "rds:DatabaseClass",
     "rds:Piops",
     "rds:StorageSize",
+    "rds:VpcNetworkingEnabled",
     "rds:req-tag/${TagKey}"
    ],
    "data_plane": false
@@ -2719,6 +3254,21 @@
     "rds:PubliclyAccessible",
     "rds:req-tag/${TagKey}"
    ],
+   "data_plane": false
+  },
+  "ResyncIntegration": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "integration"
+   ],
+   "condition_keys": [],
    "data_plane": false
   },
   "RevokeDBSecurityGroupIngress": {
@@ -2935,6 +3485,9 @@
   "auto-backup": [
    "arn:${Partition}:rds:${Region}:${Account}:auto-backup:${DbInstanceAutomatedBackupId}"
   ],
+  "branch": [
+   "arn:${Partition}:rds:${Region}:${Account}:branch:${DbClusterResourceId}/${BranchResourceId}"
+  ],
   "cev": [
    "arn:${Partition}:rds:${Region}:${Account}:cev:${Engine}/${EngineVersion}/${CustomDbEngineVersionId}"
   ],
@@ -2947,11 +3500,23 @@
   "cluster-endpoint": [
    "arn:${Partition}:rds:${Region}:${Account}:cluster-endpoint:${DbClusterEndpoint}"
   ],
+  "cluster-group": [
+   "arn:${Partition}:rds:${Region}:${Account}:cluster-group:${DbClusterGroupResourceId}"
+  ],
+  "cluster-group-auto-backup": [
+   "arn:${Partition}:rds:${Region}:${Account}:cluster-group-auto-backup:${DbClusterGroupAutomatedBackupId}"
+  ],
+  "cluster-group-snapshot": [
+   "arn:${Partition}:rds:${Region}:${Account}:cluster-group-snapshot:${DbClusterGroupSnapshotResourceId}"
+  ],
   "cluster-pg": [
    "arn:${Partition}:rds:${Region}:${Account}:cluster-pg:${ClusterParameterGroupName}"
   ],
   "cluster-snapshot": [
    "arn:${Partition}:rds:${Region}:${Account}:cluster-snapshot:${ClusterSnapshotName}"
+  ],
+  "data-group": [
+   "arn:${Partition}:rds:${Region}:${Account}:data-group:${DataGroupId}"
   ],
   "db": [
    "arn:${Partition}:rds:${Region}:${Account}:db:${DbInstanceName}"
@@ -3018,6 +3583,9 @@
   "aws:TagKeys": [
    "ArrayOfString"
   ],
+  "rds:BackupRetentionPeriod": [
+   "Numeric"
+  ],
   "rds:BackupTarget": [
    "String"
   ],
@@ -3033,7 +3601,13 @@
   "rds:DatabaseName": [
    "String"
   ],
+  "rds:DeletionProtection": [
+   "Bool"
+  ],
   "rds:EndpointType": [
+   "String"
+  ],
+  "rds:EngineVersion": [
    "String"
   ],
   "rds:ManageMasterUserPassword": [
@@ -3061,6 +3635,9 @@
    "String"
   ],
   "rds:Vpc": [
+   "Bool"
+  ],
+  "rds:VpcNetworkingEnabled": [
    "Bool"
   ],
   "rds:cluster-pg-tag/${TagKey}": [

@@ -33,6 +33,24 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "AssociateContextStore": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "context-store"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "networkmanager:tgwArn"
+   ],
+   "data_plane": false
+  },
   "AssociateCustomerGateway": {
    "access_level": "Write",
    "flags": {
@@ -67,6 +85,24 @@
     "link"
    ],
    "condition_keys": [],
+   "data_plane": false
+  },
+  "AssociateNetworkScopePrincipal": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "network-scope"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "networkmanager:ManagedBy"
+   ],
    "data_plane": false
   },
   "AssociateTransitGatewayConnectPeer": {
@@ -126,6 +162,24 @@
    "data_plane": false
   },
   "CreateConnection": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "global-network"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "data_plane": false
+  },
+  "CreateContextStore": {
    "access_level": "Write",
    "flags": {
     "IsDataPlane": false,
@@ -249,6 +303,22 @@
    ],
    "data_plane": false
   },
+  "CreateNetworkScope": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "data_plane": false
+  },
   "CreateSite": {
    "access_level": "Write",
    "flags": {
@@ -283,6 +353,59 @@
     "aws:RequestTag/${TagKey}",
     "aws:TagKeys",
     "networkmanager:vpnConnectionArn"
+   ],
+   "data_plane": false
+  },
+  "CreateSseConnect": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "data_plane": false
+  },
+  "CreateSseConnectAttachment": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "core-network",
+    "sse-connect"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "data_plane": null
+  },
+  "CreateSseConnectTransitGatewayAttachment": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "sse-connect"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "networkmanager:tgwArn"
    ],
    "data_plane": false
   },
@@ -390,6 +513,23 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "DeleteContextStore": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "context-store"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
+   "data_plane": false
+  },
   "DeleteCoreNetwork": {
    "access_level": "Write",
    "flags": {
@@ -482,6 +622,24 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "DeleteNetworkScope": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "network-scope"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "networkmanager:ManagedBy"
+   ],
+   "data_plane": false
+  },
   "DeletePeering": {
    "access_level": "Write",
    "flags": {
@@ -524,6 +682,36 @@
    "resource_types": [
     "global-network",
     "site"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DeleteSseConnect": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "sse-connect"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DeleteSseConnectTransitGatewayAttachment": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "sse-connect-tgw-attachment"
    ],
    "condition_keys": [],
    "data_plane": false
@@ -575,6 +763,24 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "DisassociateContextStore": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "context-store"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "networkmanager:tgwArn"
+   ],
+   "data_plane": false
+  },
   "DisassociateCustomerGateway": {
    "access_level": "Write",
    "flags": {
@@ -607,6 +813,24 @@
     "link"
    ],
    "condition_keys": [],
+   "data_plane": false
+  },
+  "DisassociateNetworkScopePrincipal": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "network-scope"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "networkmanager:ManagedBy"
+   ],
    "data_plane": false
   },
   "DisassociateTransitGatewayConnectPeer": {
@@ -700,6 +924,58 @@
     "global-network"
    ],
    "condition_keys": [],
+   "data_plane": false
+  },
+  "GetContextStore": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "context-store"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
+   "data_plane": false
+  },
+  "GetContextStoreAssociation": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "context-store"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "networkmanager:tgwArn"
+   ],
+   "data_plane": false
+  },
+  "GetContextVersion": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "context-store"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
    "data_plane": false
   },
   "GetCoreNetwork": {
@@ -901,6 +1177,24 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "GetNetworkScope": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "network-scope"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "networkmanager:ManagedBy"
+   ],
+   "data_plane": false
+  },
   "GetNetworkTelemetry": {
    "access_level": "Read",
    "flags": {
@@ -973,6 +1267,66 @@
    "resource_types": [
     "global-network",
     "site"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetSseConnect": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "sse-connect"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetSseConnectAttachment": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "attachment"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetSseConnectRoutes": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "sse-connect"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetSseConnectTransitGatewayAttachment": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "sse-connect-tgw-attachment"
    ],
    "condition_keys": [],
    "data_plane": false
@@ -1112,6 +1466,85 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "ListContextChanges": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "context-store"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
+   "data_plane": false
+  },
+  "ListContextStoreAssociations": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "context-store"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
+   "data_plane": false
+  },
+  "ListContextStores": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "context-store"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListContexts": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "context-store"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
+   "data_plane": false
+  },
+  "ListCoreNetworkDryRunRoutes": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "ListCoreNetworkPolicyVersions": {
    "access_level": "List",
    "flags": {
@@ -1170,6 +1603,53 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "ListFindings": {
+   "access_level": "List",
+   "flags": {
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "network-scope"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "ListNetworkScopePrincipals": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "network-scope"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "networkmanager:ManagedBy"
+   ],
+   "data_plane": false
+  },
+  "ListNetworkScopes": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "network-scope"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "ListOrganizationServiceAccessStatus": {
    "access_level": "List",
    "flags": {
@@ -1196,6 +1676,45 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "ListSSERegions": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListSseConnectTransitGatewayAttachments": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListSseConnects": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "ListTagsForResource": {
    "access_level": "Read",
    "flags": {
@@ -1209,10 +1728,12 @@
     "attachment",
     "connect-peer",
     "connection",
+    "context-store",
     "core-network",
     "device",
     "global-network",
     "link",
+    "network-scope",
     "peering",
     "site"
    ],
@@ -1266,6 +1787,20 @@
    ],
    "condition_keys": [],
    "data_plane": false
+  },
+  "QueryTopology": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "network-scope"
+   ],
+   "condition_keys": [],
+   "data_plane": null
   },
   "RegisterTransitGateway": {
    "access_level": "Write",
@@ -1330,6 +1865,21 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "StartCoreNetworkPolicyDryRun": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "core-network"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "StartOrganizationServiceAccessUpdate": {
    "access_level": "Permissions management",
    "flags": {
@@ -1371,12 +1921,16 @@
     "attachment",
     "connect-peer",
     "connection",
+    "context-store",
     "core-network",
     "device",
     "global-network",
     "link",
+    "network-scope",
     "peering",
-    "site"
+    "site",
+    "sse-connect",
+    "sse-connect-tgw-attachment"
    ],
    "condition_keys": [
     "aws:RequestTag/${TagKey}",
@@ -1398,12 +1952,16 @@
     "attachment",
     "connect-peer",
     "connection",
+    "context-store",
     "core-network",
     "device",
     "global-network",
     "link",
+    "network-scope",
     "peering",
-    "site"
+    "site",
+    "sse-connect",
+    "sse-connect-tgw-attachment"
    ],
    "condition_keys": [
     "aws:TagKeys"
@@ -1439,6 +1997,23 @@
     "global-network"
    ],
    "condition_keys": [],
+   "data_plane": false
+  },
+  "UpdateContextStore": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "context-store"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
    "data_plane": false
   },
   "UpdateCoreNetwork": {
@@ -1537,6 +2112,24 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "UpdateNetworkScope": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "network-scope"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "networkmanager:ManagedBy"
+   ],
+   "data_plane": false
+  },
   "UpdateSite": {
    "access_level": "Write",
    "flags": {
@@ -1549,6 +2142,21 @@
    "resource_types": [
     "global-network",
     "site"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "UpdateSseConnect": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "sse-connect"
    ],
    "condition_keys": [],
    "data_plane": false
@@ -1583,6 +2191,9 @@
   "connection": [
    "arn:${Partition}:networkmanager::${Account}:connection/${GlobalNetworkId}/${ResourceId}"
   ],
+  "context-store": [
+   "arn:${Partition}:networkmanager::${Account}:context-store/${ResourceId}"
+  ],
   "core-network": [
    "arn:${Partition}:networkmanager::${Account}:core-network/${ResourceId}"
   ],
@@ -1595,11 +2206,20 @@
   "link": [
    "arn:${Partition}:networkmanager::${Account}:link/${GlobalNetworkId}/${ResourceId}"
   ],
+  "network-scope": [
+   "arn:${Partition}:networkmanager:${Region}:${Account}:network-scope/${ResourceId}"
+  ],
   "peering": [
    "arn:${Partition}:networkmanager::${Account}:peering/${ResourceId}"
   ],
   "site": [
    "arn:${Partition}:networkmanager::${Account}:site/${GlobalNetworkId}/${ResourceId}"
+  ],
+  "sse-connect": [
+   "arn:${Partition}:networkmanager::${Account}:sse-connect/${ResourceId}"
+  ],
+  "sse-connect-tgw-attachment": [
+   "arn:${Partition}:networkmanager::${Account}:sse-connect-tgw-attachment/${ResourceId}"
   ]
  },
  "condition_keys": {
@@ -1611,6 +2231,9 @@
   ],
   "aws:TagKeys": [
    "ArrayOfString"
+  ],
+  "networkmanager:ManagedBy": [
+   "String"
   ],
   "networkmanager:cgwArn": [
    "ARN"

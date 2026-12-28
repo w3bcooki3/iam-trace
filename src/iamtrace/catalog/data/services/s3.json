@@ -1402,6 +1402,27 @@
    ],
    "data_plane": false
   },
+  "GetBucketDefaultStorageClass": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "bucket"
+   ],
+   "condition_keys": [
+    "s3:ResourceAccount",
+    "s3:TlsVersion",
+    "s3:authType",
+    "s3:signatureAge",
+    "s3:signatureversion",
+    "s3:x-amz-content-sha256"
+   ],
+   "data_plane": null
+  },
   "GetBucketLocation": {
    "access_level": "Read",
    "flags": {
@@ -1733,6 +1754,28 @@
     "s3:x-amz-content-sha256"
    ],
    "data_plane": false
+  },
+  "GetIncompleteUpload": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "object"
+   ],
+   "condition_keys": [
+    "s3:ExistingObjectTag/<key>",
+    "s3:ResourceAccount",
+    "s3:TlsVersion",
+    "s3:authType",
+    "s3:signatureAge",
+    "s3:signatureversion",
+    "s3:x-amz-content-sha256"
+   ],
+   "data_plane": null
   },
   "GetIntelligentTieringConfiguration": {
    "access_level": "Read",
@@ -3135,6 +3178,27 @@
     "s3:x-amz-content-sha256"
    ],
    "data_plane": false
+  },
+  "PutBucketDefaultStorageClass": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "bucket"
+   ],
+   "condition_keys": [
+    "s3:ResourceAccount",
+    "s3:TlsVersion",
+    "s3:authType",
+    "s3:signatureAge",
+    "s3:signatureversion",
+    "s3:x-amz-content-sha256"
+   ],
+   "data_plane": null
   },
   "PutBucketLogging": {
    "access_level": "Write",

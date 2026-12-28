@@ -14,9 +14,11 @@
    "resource_types": [
     "agentcore-gateway",
     "amplify-app",
+    "amplifygen3-app",
     "apigateway",
     "apprunner",
     "appsync",
+    "elb-proxy",
     "loadbalancer/app/",
     "userpool",
     "verified-access-instance",
@@ -326,9 +328,11 @@
    "resource_types": [
     "agentcore-gateway",
     "amplify-app",
+    "amplifygen3-app",
     "apigateway",
     "apprunner",
     "appsync",
+    "elb-proxy",
     "loadbalancer/app/",
     "userpool",
     "verified-access-instance"
@@ -350,6 +354,34 @@
    "data_plane": false
   },
   "GetDecryptedAPIKey": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetEvent": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "webacl"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetEventActor": {
    "access_level": "Read",
    "flags": {
     "IsDataPlane": false,
@@ -589,9 +621,11 @@
    "resource_types": [
     "agentcore-gateway",
     "amplify-app",
+    "amplifygen3-app",
     "apigateway",
     "apprunner",
     "appsync",
+    "elb-proxy",
     "loadbalancer/app/",
     "userpool",
     "verified-access-instance",
@@ -636,6 +670,47 @@
     "IsWrite": false
    },
    "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListEventActors": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListEvents": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListEventsByWebACL": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "webacl"
+   ],
    "condition_keys": [],
    "data_plane": false
   },
@@ -718,7 +793,9 @@
    "resource_types": [
     "agentcore-gateway",
     "amplify-app",
+    "amplifygen3-app",
     "apprunner",
+    "elb-proxy",
     "userpool",
     "verified-access-instance",
     "webacl"
@@ -1011,6 +1088,9 @@
   "amplify-app": [
    "arn:${Partition}:amplify:${Region}:${Account}:apps/${AppId}"
   ],
+  "amplifygen3-app": [
+   "arn:${Partition}:amplifygen3:${Region}:${Account}:app/${AppName}"
+  ],
   "apigateway": [
    "arn:${Partition}:apigateway:${Region}::/restapis/${ApiId}/stages/${StageName}"
   ],
@@ -1019,6 +1099,9 @@
   ],
   "appsync": [
    "arn:${Partition}:appsync:${Region}:${Account}:apis/${GraphQLAPIId}"
+  ],
+  "elb-proxy": [
+   "arn:${Partition}:elasticloadbalancing:${Region}:${Account}:proxy/${ProxyName}:${ProxyId}"
   ],
   "ipset": [
    "arn:${Partition}:wafv2:${Region}:${Account}:${Scope}/ipset/${Name}/${Id}"

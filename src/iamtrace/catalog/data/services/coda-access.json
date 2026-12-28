@@ -1,0 +1,43 @@
+{
+ "prefix": "coda-access",
+ "name": "CODA Access",
+ "actions": {
+  "IssueGrantContext": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "capability-grant"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  }
+ },
+ "resources": {
+  "capability-grant": [
+   "arn:${Partition}:coda::${Account}:capability-grant/${CapabilityGrantId}"
+  ]
+ },
+ "condition_keys": {
+  "aws:ResourceTag/${TagKey}": [
+   "String"
+  ],
+  "coda:CapabilityArn": [
+   "ARN"
+  ],
+  "coda:DelegationArn": [
+   "ARN"
+  ],
+  "coda:GrantType": [
+   "String"
+  ],
+  "coda:LinkedAccountId": [
+   "String"
+  ]
+ }
+}

@@ -35,6 +35,51 @@
    ],
    "data_plane": false
   },
+  "AssociateRuntimeAlias": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "runtimeAlias"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "AssociateRuntimeVersion": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "runtimeVersion"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "CancelDurableExecutionJob": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "function"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "CheckpointDurableExecution": {
    "access_level": "Write",
    "flags": {
@@ -171,6 +216,24 @@
    ],
    "data_plane": false
   },
+  "CreateLayer": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "layer"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "data_plane": false
+  },
   "CreateMicrovmAuthToken": {
    "access_level": "Write",
    "flags": {
@@ -235,6 +298,54 @@
     "lambda:SecurityGroupIds",
     "lambda:SubnetIds"
    ],
+   "data_plane": false
+  },
+  "CreateRuntime": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "runtime"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "data_plane": false
+  },
+  "CreateRuntimeAlias": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "runtimeAlias"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "CreateRuntimeVersion": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "runtimeVersion"
+   ],
+   "condition_keys": [],
    "data_plane": false
   },
   "CreateWebFunction": {
@@ -333,6 +444,21 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "DeleteDurableExecution": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": true,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "durable execution"
+   ],
+   "condition_keys": [],
+   "data_plane": true
+  },
   "DeleteEventSourceMapping": {
    "access_level": "Write",
    "flags": {
@@ -428,6 +554,21 @@
    ],
    "data_plane": false
   },
+  "DeleteLayer": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "layer"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "DeleteLayerVersion": {
    "access_level": "Write",
    "flags": {
@@ -515,11 +656,55 @@
    },
    "resource_types": [
     "function",
+    "runtime",
     "webFunction"
    ],
-   "condition_keys": [
-    "lambda:Principal"
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DeleteRuntime": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "runtime"
    ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DeleteRuntimeAlias": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "runtimeAlias"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DeleteRuntimeVersion": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "runtimeVersion"
+   ],
+   "condition_keys": [],
    "data_plane": false
   },
   "DeleteWebFunction": {
@@ -685,6 +870,21 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "GetDurableExecutionJob": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "function"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "GetDurableExecutionState": {
    "access_level": "Read",
    "flags": {
@@ -840,6 +1040,21 @@
    ],
    "data_plane": false
   },
+  "GetLayer": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "layer"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "GetLayerVersion": {
    "access_level": "Read",
    "flags": {
@@ -987,7 +1202,38 @@
    },
    "resource_types": [
     "function",
+    "runtime",
     "webFunction"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetRuntime": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "runtime"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetRuntimeAlias": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "runtimeAlias"
    ],
    "condition_keys": [],
    "data_plane": false
@@ -1003,6 +1249,21 @@
    },
    "resource_types": [
     "function"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetRuntimeVersion": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "runtimeVersion"
    ],
    "condition_keys": [],
    "data_plane": false
@@ -1174,6 +1435,21 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "ListDurableExecutionJobs": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "function"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "ListDurableExecutionsByFunction": {
    "access_level": "List",
    "flags": {
@@ -1286,7 +1562,9 @@
     "IsTaggingOnly": false,
     "IsWrite": false
    },
-   "resource_types": [],
+   "resource_types": [
+    "layer"
+   ],
    "condition_keys": [],
    "data_plane": false
   },
@@ -1430,6 +1708,49 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "ListRuntimeAliases": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "runtime"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListRuntimeVersions": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "runtime"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListRuntimes": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "ListTags": {
    "access_level": "Read",
    "flags": {
@@ -1444,8 +1765,10 @@
     "code signing config",
     "eventSourceMapping",
     "function",
+    "layer",
     "microvmImage",
     "networkConnector",
+    "runtime",
     "webFunction"
    ],
    "condition_keys": [],
@@ -1537,6 +1860,21 @@
    "condition_keys": [],
    "data_plane": true
   },
+  "PauseDurableExecution": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": true,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "durable execution"
+   ],
+   "condition_keys": [],
+   "data_plane": true
+  },
   "PublishLayerVersion": {
    "access_level": "Write",
    "flags": {
@@ -1577,7 +1915,6 @@
     "IsWrite": true
    },
    "resource_types": [
-    "code signing config",
     "function"
    ],
    "condition_keys": [
@@ -1672,11 +2009,10 @@
    },
    "resource_types": [
     "function",
+    "runtime",
     "webFunction"
    ],
-   "condition_keys": [
-    "lambda:Principal"
-   ],
+   "condition_keys": [],
    "data_plane": false
   },
   "PutRuntimeManagementConfig": {
@@ -1726,6 +2062,36 @@
     "lambda:Principal"
    ],
    "data_plane": false
+  },
+  "RestoreRuntime": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "runtime"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ResumeDurableExecution": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": true,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "durable execution"
+   ],
+   "condition_keys": [],
+   "data_plane": true
   },
   "ResumeMicrovm": {
    "access_level": "Write",
@@ -1817,6 +2183,23 @@
    "condition_keys": [],
    "data_plane": true
   },
+  "StopDurableExecutionsByFunction": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "function"
+   ],
+   "condition_keys": [
+    "lambda:ExecutionStatuses"
+   ],
+   "data_plane": false
+  },
   "SuspendMicrovm": {
    "access_level": "Write",
    "flags": {
@@ -1846,8 +2229,10 @@
     "code signing config",
     "eventSourceMapping",
     "function",
+    "layer",
     "microvmImage",
     "networkConnector",
+    "runtime",
     "webFunction"
    ],
    "condition_keys": [
@@ -1885,8 +2270,10 @@
     "code signing config",
     "eventSourceMapping",
     "function",
+    "layer",
     "microvmImage",
     "networkConnector",
+    "runtime",
     "webFunction"
    ],
    "condition_keys": [
@@ -2039,6 +2426,21 @@
    ],
    "data_plane": false
   },
+  "UpdateLayer": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "layer"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "UpdateMicrovmImage": {
    "access_level": "Write",
    "flags": {
@@ -2080,6 +2482,51 @@
    },
    "resource_types": [
     "networkConnector"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "UpdateRuntime": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "runtime"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "UpdateRuntimeAlias": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "runtimeAlias"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "UpdateRuntimeVersion": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "runtimeVersion"
    ],
    "condition_keys": [],
    "data_plane": false
@@ -2137,6 +2584,15 @@
   "networkConnector": [
    "arn:${Partition}:lambda:${Region}:${Account}:network-connector:${NetworkConnectorId}"
   ],
+  "runtime": [
+   "arn:${Partition}:lambda:${Region}:${Account}:runtime/${RuntimeName}"
+  ],
+  "runtimeAlias": [
+   "arn:${Partition}:lambda:${Region}:${Account}:runtime/${RuntimeName}/alias/${Name}"
+  ],
+  "runtimeVersion": [
+   "arn:${Partition}:lambda:${Region}:${Account}:runtime/${RuntimeName}/version/${Name}"
+  ],
   "webFunction": [
    "arn:${Partition}:lambda:${Region}:${Account}:web-function/${FunctionName}"
   ],
@@ -2162,6 +2618,9 @@
   ],
   "lambda:EventSourceToken": [
    "String"
+  ],
+  "lambda:ExecutionStatuses": [
+   "ArrayOfString"
   ],
   "lambda:FunctionArn": [
    "ARN"

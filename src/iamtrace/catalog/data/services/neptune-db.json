@@ -2,6 +2,34 @@
  "prefix": "neptune-db",
  "name": "Neptune",
  "actions": {
+  "CancelExportJob": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "database"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "CancelIndexRebuild": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "database"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
   "CancelLoaderJob": {
    "access_level": "Write",
    "flags": {
@@ -144,7 +172,35 @@
    "condition_keys": [],
    "data_plane": null
   },
+  "GetExportJobStatus": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "database"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
   "GetGraphSummary": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "database"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "GetIndexRebuildStatus": {
    "access_level": "Read",
    "flags": {
     "IsList": false,
@@ -258,6 +314,20 @@
    "condition_keys": [],
    "data_plane": null
   },
+  "GetStorageInfo": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "database"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
   "GetStreamRecords": {
    "access_level": "Read",
    "flags": {
@@ -272,6 +342,34 @@
    "condition_keys": [
     "neptune-db:QueryLanguage"
    ],
+   "data_plane": null
+  },
+  "ListExportJobs": {
+   "access_level": "List",
+   "flags": {
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "database"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "ListIndexRebuilds": {
+   "access_level": "List",
+   "flags": {
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "database"
+   ],
+   "condition_keys": [],
    "data_plane": null
   },
   "ListLoaderJobs": {
@@ -375,6 +473,34 @@
    "data_plane": null
   },
   "ResetDatabase": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "database"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "StartExportJob": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "database"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "StartIndexRebuild": {
    "access_level": "Write",
    "flags": {
     "IsList": false,

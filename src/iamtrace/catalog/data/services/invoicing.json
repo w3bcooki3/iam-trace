@@ -78,6 +78,19 @@
    ],
    "data_plane": false
   },
+  "GetEinvoiceDocument": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "GetInvoiceCorrection": {
    "access_level": "Read",
    "flags": {
@@ -112,7 +125,9 @@
     "IsWrite": false
    },
    "resource_types": [],
-   "condition_keys": [],
+   "condition_keys": [
+    "invoicing:ContractId"
+   ],
    "data_plane": false
   },
   "GetInvoiceUnit": {
@@ -155,6 +170,20 @@
    "condition_keys": [],
    "data_plane": null
   },
+  "ListInvoiceLineItems": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "invoicing:ContractId"
+   ],
+   "data_plane": null
+  },
   "ListInvoiceSummaries": {
    "access_level": "Read",
    "flags": {
@@ -165,7 +194,9 @@
     "IsWrite": false
    },
    "resource_types": [],
-   "condition_keys": [],
+   "condition_keys": [
+    "invoicing:ContractId"
+   ],
    "data_plane": false
   },
   "ListInvoiceUnits": {
@@ -396,6 +427,9 @@
   ],
   "aws:TagKeys": [
    "ArrayOfString"
+  ],
+  "invoicing:ContractId": [
+   "String"
   ]
  }
 }

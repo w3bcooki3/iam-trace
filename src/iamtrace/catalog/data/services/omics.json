@@ -643,18 +643,17 @@
   "GetReadSet": {
    "access_level": "Read",
    "flags": {
-    "IsDataPlane": false,
+    "IsDataPlane": true,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
     "IsWrite": false
    },
    "resource_types": [
-    "readSet",
-    "sequenceStore"
+    "readSet"
    ],
    "condition_keys": [],
-   "data_plane": false
+   "data_plane": true
   },
   "GetReadSetActivationJob": {
    "access_level": "Read",
@@ -711,8 +710,7 @@
     "IsWrite": false
    },
    "resource_types": [
-    "readSet",
-    "sequenceStore"
+    "readSet"
    ],
    "condition_keys": [],
    "data_plane": false
@@ -720,18 +718,17 @@
   "GetReference": {
    "access_level": "Read",
    "flags": {
-    "IsDataPlane": false,
+    "IsDataPlane": true,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
     "IsWrite": false
    },
    "resource_types": [
-    "reference",
-    "referenceStore"
+    "reference"
    ],
    "condition_keys": [],
-   "data_plane": false
+   "data_plane": true
   },
   "GetReferenceImportJob": {
    "access_level": "Read",
@@ -758,8 +755,7 @@
     "IsWrite": false
    },
    "resource_types": [
-    "reference",
-    "referenceStore"
+    "reference"
    ],
    "condition_keys": [],
    "data_plane": false
@@ -1646,7 +1642,7 @@
   "UploadReadSetPart": {
    "access_level": "Write",
    "flags": {
-    "IsDataPlane": false,
+    "IsDataPlane": true,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -1656,7 +1652,21 @@
     "sequenceStore"
    ],
    "condition_keys": [],
-   "data_plane": false
+   "data_plane": true
+  },
+  "UseConfiguration": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "configuration"
+   ],
+   "condition_keys": [],
+   "data_plane": null
   }
  },
  "resources": {

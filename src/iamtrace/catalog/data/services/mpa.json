@@ -79,6 +79,7 @@
   "DeleteInactiveApprovalTeamVersion": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -90,7 +91,7 @@
    "condition_keys": [
     "aws:ResourceTag/${TagKey}"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "DeleteResourcePolicy": {
    "access_level": "Permissions management",
@@ -289,6 +290,7 @@
   "StartActiveApprovalTeamDeletion": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -300,7 +302,7 @@
    "condition_keys": [
     "aws:ResourceTag/${TagKey}"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "StartApprovalTeamBaseline": {
    "access_level": "Write",

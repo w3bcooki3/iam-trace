@@ -99,6 +99,23 @@
    ],
    "data_plane": false
   },
+  "DeleteStorageLensConfiguration": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "StorageLens"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
+   "data_plane": false
+  },
   "DeleteTable": {
    "access_level": "Write",
    "flags": {
@@ -228,6 +245,41 @@
    ],
    "data_plane": false
   },
+  "DisassociateTableReplication": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "Table"
+   ],
+   "condition_keys": [
+    "s3tables:namespace",
+    "s3tables:tableName"
+   ],
+   "data_plane": false
+  },
+  "GetChannel": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "Table"
+   ],
+   "condition_keys": [
+    "s3tables:namespace",
+    "s3tables:tableName"
+   ],
+   "data_plane": null
+  },
   "GetNamespace": {
    "access_level": "Read",
    "flags": {
@@ -244,6 +296,37 @@
     "s3tables:namespace"
    ],
    "data_plane": false
+  },
+  "GetStorageLensConfiguration": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "StorageLens"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
+   "data_plane": false
+  },
+  "GetStorageLensDashboard": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "StorageLens"
+   ],
+   "condition_keys": [],
+   "data_plane": null
   },
   "GetTable": {
    "access_level": "Read",
@@ -615,6 +698,19 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "ListStorageLensConfigurations": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "ListTableBuckets": {
    "access_level": "List",
    "flags": {
@@ -676,12 +772,32 @@
     "IsWrite": false
    },
    "resource_types": [
+    "StorageLens",
     "Table",
     "TableBucket"
    ],
    "condition_keys": [
     "aws:ResourceTag/${TagKey}",
     "s3tables:TableBucketTag/${TagKey}"
+   ],
+   "data_plane": false
+  },
+  "PutStorageLensConfiguration": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "StorageLens"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:ResourceTag/${TagKey}",
+    "aws:TagKeys"
    ],
    "data_plane": false
   },
@@ -991,6 +1107,7 @@
     "IsWrite": true
    },
    "resource_types": [
+    "StorageLens",
     "Table",
     "TableBucket"
    ],
@@ -1012,6 +1129,7 @@
     "IsWrite": true
    },
    "resource_types": [
+    "StorageLens",
     "Table",
     "TableBucket"
    ],
@@ -1062,6 +1180,9 @@
   }
  },
  "resources": {
+  "StorageLens": [
+   "arn:${Partition}:s3tables:${Region}:${Account}:storage-lens/${StorageLensId}"
+  ],
   "Table": [
    "arn:${Partition}:s3tables:${Region}:${Account}:bucket/${TableBucketName}/table/${TableID}"
   ],

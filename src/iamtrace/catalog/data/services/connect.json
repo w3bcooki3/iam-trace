@@ -33,6 +33,24 @@
    "condition_keys": [],
    "data_plane": null
   },
+  "ApproveTimeOff": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "user"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "connect:InstanceId"
+   ],
+   "data_plane": false
+  },
   "AssociateAnalyticsDataSet": {
    "access_level": "Write",
    "flags": {
@@ -166,6 +184,25 @@
    "resource_types": [
     "contact-flow",
     "wildcard-phone-number"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "connect:InstanceId"
+   ],
+   "data_plane": false
+  },
+  "AssociateHoursOfOperations": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "hours-of-operation",
+    "instance"
    ],
    "condition_keys": [
     "aws:ResourceTag/${TagKey}",
@@ -564,6 +601,24 @@
    ],
    "data_plane": false
   },
+  "CancelTimeOff": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "user"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "connect:InstanceId"
+   ],
+   "data_plane": false
+  },
   "ClaimPhoneNumber": {
    "access_level": "Write",
    "flags": {
@@ -616,6 +671,44 @@
    },
    "resource_types": [
     "agent-status"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "connect:InstanceId"
+   ],
+   "data_plane": false
+  },
+  "CreateAnalyticsDashboard": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "analytics-dashboard"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "connect:InstanceId"
+   ],
+   "data_plane": false
+  },
+  "CreateAnalyticsWidget": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "analytics-widget"
    ],
    "condition_keys": [
     "aws:RequestTag/${TagKey}",
@@ -1188,6 +1281,24 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "CreateTimeOff": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "user"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "connect:InstanceId"
+   ],
+   "data_plane": false
+  },
   "CreateTrafficDistributionGroup": {
    "access_level": "Write",
    "flags": {
@@ -1378,6 +1489,42 @@
     "evaluation-form"
    ],
    "condition_keys": [
+    "connect:InstanceId"
+   ],
+   "data_plane": false
+  },
+  "DeleteAnalyticsDashboard": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "analytics-dashboard"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "connect:InstanceId"
+   ],
+   "data_plane": false
+  },
+  "DeleteAnalyticsWidget": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "analytics-widget"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
     "connect:InstanceId"
    ],
    "data_plane": false
@@ -2059,6 +2206,42 @@
    },
    "resource_types": [
     "agent-status"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "connect:InstanceId"
+   ],
+   "data_plane": false
+  },
+  "DescribeAnalyticsDashboard": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "analytics-dashboard"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "connect:InstanceId"
+   ],
+   "data_plane": false
+  },
+  "DescribeAnalyticsWidget": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "analytics-widget"
    ],
    "condition_keys": [
     "aws:ResourceTag/${TagKey}",
@@ -2796,6 +2979,25 @@
    ],
    "data_plane": false
   },
+  "DisassociateHoursOfOperations": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "hours-of-operation",
+    "instance"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "connect:InstanceId"
+   ],
+   "data_plane": false
+  },
   "DisassociateInstanceStorageConfig": {
    "access_level": "Write",
    "flags": {
@@ -3067,6 +3269,7 @@
     "aws:RequestTag/${TagKey}",
     "aws:ResourceTag/${TagKey}",
     "aws:TagKeys",
+    "connect:FileUseCaseType",
     "connect:InstanceId"
    ],
    "data_plane": false
@@ -3313,6 +3516,24 @@
    ],
    "data_plane": false
   },
+  "GetTimeOff": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "user"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "connect:InstanceId"
+   ],
+   "data_plane": false
+  },
   "GetTrafficDistribution": {
    "access_level": "List",
    "flags": {
@@ -3382,6 +3603,23 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "ListAnalyticsDashboards": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "instance"
+   ],
+   "condition_keys": [
+    "connect:InstanceId"
+   ],
+   "data_plane": false
+  },
   "ListAnalyticsDataAssociations": {
    "access_level": "List",
    "flags": {
@@ -3400,6 +3638,23 @@
    "data_plane": false
   },
   "ListAnalyticsDataLakeDataSets": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "instance"
+   ],
+   "condition_keys": [
+    "connect:InstanceId"
+   ],
+   "data_plane": false
+  },
+  "ListAnalyticsWidgets": {
    "access_level": "List",
    "flags": {
     "IsDataPlane": false,
@@ -3498,6 +3753,25 @@
     "instance"
    ],
    "condition_keys": [
+    "connect:InstanceId"
+   ],
+   "data_plane": false
+  },
+  "ListChildHoursOfOperations": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "hours-of-operation",
+    "instance"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
     "connect:InstanceId"
    ],
    "data_plane": false
@@ -3624,6 +3898,7 @@
     "connect:Channel",
     "connect:ContactAssociationId",
     "connect:InstanceId",
+    "connect:ReferenceType",
     "connect:UserArn"
    ],
    "data_plane": false
@@ -4343,6 +4618,8 @@
    },
    "resource_types": [
     "agent-status",
+    "analytics-dashboard",
+    "analytics-widget",
     "contact-evaluation",
     "contact-flow",
     "contact-flow-module",
@@ -4633,6 +4910,24 @@
    ],
    "data_plane": false
   },
+  "PutTimeOffBalance": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "user"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "connect:InstanceId"
+   ],
+   "data_plane": false
+  },
   "PutUserStatus": {
    "access_level": "Write",
    "flags": {
@@ -4645,6 +4940,24 @@
    "resource_types": [
     "agent-status",
     "instance",
+    "user"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "connect:InstanceId"
+   ],
+   "data_plane": false
+  },
+  "RejectTimeOff": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
     "user"
    ],
    "condition_keys": [
@@ -4730,6 +5043,42 @@
    "data_plane": false
   },
   "SearchAgentStatuses": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "instance"
+   ],
+   "condition_keys": [
+    "connect:InstanceId",
+    "connect:SearchTag/${TagKey}"
+   ],
+   "data_plane": false
+  },
+  "SearchAnalyticsDashboards": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "instance"
+   ],
+   "condition_keys": [
+    "connect:InstanceId",
+    "connect:SearchTag/${TagKey}"
+   ],
+   "data_plane": false
+  },
+  "SearchAnalyticsWidgets": {
    "access_level": "Read",
    "flags": {
     "IsDataPlane": false,
@@ -5189,11 +5538,11 @@
     "IsWrite": false
    },
    "resource_types": [
-    "workspace"
+    "instance"
    ],
    "condition_keys": [
-    "aws:ResourceTag/${TagKey}",
-    "connect:InstanceId"
+    "connect:InstanceId",
+    "connect:SearchTag/${TagKey}"
    ],
    "data_plane": false
   },
@@ -5267,9 +5616,7 @@
     "IsTaggingOnly": false,
     "IsWrite": true
    },
-   "resource_types": [
-    "instance"
-   ],
+   "resource_types": [],
    "condition_keys": [
     "connect:InstanceId"
    ],
@@ -5752,6 +6099,8 @@
    },
    "resource_types": [
     "agent-status",
+    "analytics-dashboard",
+    "analytics-widget",
     "contact-evaluation",
     "contact-flow",
     "contact-flow-module",
@@ -5839,6 +6188,8 @@
    },
    "resource_types": [
     "agent-status",
+    "analytics-dashboard",
+    "analytics-widget",
     "contact-evaluation",
     "contact-flow",
     "contact-flow-module",
@@ -5881,6 +6232,78 @@
    },
    "resource_types": [
     "agent-status"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "connect:InstanceId"
+   ],
+   "data_plane": false
+  },
+  "UpdateAnalyticsDashboardContent": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "analytics-dashboard"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "connect:InstanceId"
+   ],
+   "data_plane": false
+  },
+  "UpdateAnalyticsDashboardMetadata": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "analytics-dashboard"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "connect:InstanceId"
+   ],
+   "data_plane": false
+  },
+  "UpdateAnalyticsWidgetContent": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "analytics-widget"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "connect:InstanceId"
+   ],
+   "data_plane": false
+  },
+  "UpdateAnalyticsWidgetMetadata": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "analytics-widget"
    ],
    "condition_keys": [
     "aws:ResourceTag/${TagKey}",
@@ -7111,6 +7534,12 @@
   "ai-agent": [
    "arn:${Partition}:wisdom:${Region}:${Account}:ai-agent/${AssistantId}/${AIAgentId}:${Version}"
   ],
+  "analytics-dashboard": [
+   "arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId}/analytics-dashboard/${AnalyticsDashboardId}"
+  ],
+  "analytics-widget": [
+   "arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId}/analytics-widget/${AnalyticsWidgetId}"
+  ],
   "application": [
    "arn:${Partition}:app-integrations:${Region}:${Account}:application/${ApplicationId}"
   ],
@@ -7269,6 +7698,9 @@
   "connect:ExpressionValue": [
    "String"
   ],
+  "connect:FileUseCaseType": [
+   "ArrayOfString"
+  ],
   "connect:FlowType": [
    "ArrayOfString"
   ],
@@ -7289,6 +7721,9 @@
   ],
   "connect:PrimaryAttribute/${PrimaryAttribute}": [
    "String"
+  ],
+  "connect:ReferenceType": [
+   "ArrayOfString"
   ],
   "connect:SearchContactsByContactAnalysis": [
    "ArrayOfString"

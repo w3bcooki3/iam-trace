@@ -334,7 +334,9 @@
    "resource_types": [
     "policy-store"
    ],
-   "condition_keys": [],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
    "data_plane": null
   },
   "PutSchema": {
@@ -364,6 +366,7 @@
    ],
    "condition_keys": [
     "aws:RequestTag/${TagKey}",
+    "aws:ResourceTag/${TagKey}",
     "aws:TagKeys"
    ],
    "data_plane": null
@@ -380,6 +383,7 @@
     "policy-store"
    ],
    "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
     "aws:TagKeys"
    ],
    "data_plane": null

@@ -134,6 +134,7 @@
   "AssociateBusinessPlan": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -146,7 +147,7 @@
     "aws:ResourceTag/${TagKey}",
     "partnercentral:Catalog"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "AssociateOpportunity": {
    "access_level": "Write",
@@ -163,6 +164,23 @@
    "condition_keys": [
     "partnercentral:Catalog",
     "partnercentral:RelatedEntityType"
+   ],
+   "data_plane": false
+  },
+  "BatchCreateCampaignAsset": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "Campaign"
+   ],
+   "condition_keys": [
+    "partnercentral:Catalog"
    ],
    "data_plane": false
   },
@@ -189,6 +207,7 @@
   "CancelBusinessPlan": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -202,11 +221,12 @@
     "partnercentral:AllowAwsEngagement",
     "partnercentral:Catalog"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "CancelBusinessPlanSubmissionTask": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -220,7 +240,26 @@
     "partnercentral:AllowAwsEngagement",
     "partnercentral:Catalog"
    ],
-   "data_plane": null
+   "data_plane": false
+  },
+  "CancelChannelContract": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "ChannelContract"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "partnercentral:Catalog",
+    "partnercentral:ChannelContractType"
+   ],
+   "data_plane": false
   },
   "CancelChannelHandshake": {
    "access_level": "Write",
@@ -316,6 +355,7 @@
   "CreateBusinessPlan": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -329,11 +369,12 @@
     "partnercentral:AllowAwsEngagement",
     "partnercentral:Catalog"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "CreateBusinessPlanItem": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -349,7 +390,47 @@
     "partnercentral:BusinessPlanItemType",
     "partnercentral:Catalog"
    ],
-   "data_plane": null
+   "data_plane": false
+  },
+  "CreateCampaign": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "Campaign"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "CreateChannelContract": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "ChannelContract"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:ResourceTag/${TagKey}",
+    "aws:TagKeys",
+    "partnercentral:Catalog",
+    "partnercentral:ChannelContractType"
+   ],
+   "data_plane": false
   },
   "CreateChannelHandshake": {
    "access_level": "Write",
@@ -408,6 +489,44 @@
    },
    "resource_types": [],
    "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "CreateCustomerAccount": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "CustomerAccount"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "CreateDataSubscription": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "DataSubscription"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
     "partnercentral:Catalog"
    ],
    "data_plane": false
@@ -625,9 +744,42 @@
    ],
    "data_plane": false
   },
+  "CreateSocialConnectionAuthorizationUrl": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "DeactivateCampaignAsset": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "Campaign"
+   ],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
   "DeleteBusinessPlanAttachment": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -641,7 +793,7 @@
     "partnercentral:AllowAwsEngagement",
     "partnercentral:Catalog"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "DeleteBusinessPlanItem": {
    "access_level": "Write",
@@ -662,6 +814,75 @@
     "partnercentral:Catalog"
    ],
    "data_plane": null
+  },
+  "DeleteCampaign": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "Campaign"
+   ],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "DeleteCampaignAsset": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "Campaign"
+   ],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "DeleteCustomerAccount": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "CustomerAccount"
+   ],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "DeleteDataSubscription": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "DataSubscription"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
   },
   "DeleteProgramManagementAccount": {
    "access_level": "Write",
@@ -710,6 +931,23 @@
    },
    "resource_types": [
     "resource-snapshot-job"
+   ],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "DeleteSocialConnection": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "SocialConnection"
    ],
    "condition_keys": [
     "partnercentral:Catalog"
@@ -897,9 +1135,29 @@
    ],
    "data_plane": false
   },
+  "GetBenefitQualification": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "Benefit"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "partnercentral:Catalog",
+    "partnercentral:FulfillmentTypes",
+    "partnercentral:Programs"
+   ],
+   "data_plane": null
+  },
   "GetBusinessPlan": {
    "access_level": "Read",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -912,11 +1170,12 @@
     "aws:ResourceTag/${TagKey}",
     "partnercentral:Catalog"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "GetBusinessPlanAttachment": {
    "access_level": "Read",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -929,11 +1188,12 @@
     "aws:ResourceTag/${TagKey}",
     "partnercentral:Catalog"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "GetBusinessPlanAttachmentImportTask": {
    "access_level": "Read",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -946,11 +1206,12 @@
     "aws:ResourceTag/${TagKey}",
     "partnercentral:Catalog"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "GetBusinessPlanItem": {
    "access_level": "Read",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -965,11 +1226,12 @@
     "partnercentral:BusinessPlanItemType",
     "partnercentral:Catalog"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "GetBusinessPlanItemSchema": {
    "access_level": "Read",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -979,11 +1241,12 @@
    "condition_keys": [
     "partnercentral:Catalog"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "GetBusinessPlanSettings": {
    "access_level": "Read",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -993,11 +1256,12 @@
    "condition_keys": [
     "partnercentral:Catalog"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "GetBusinessPlanSubmissionTask": {
    "access_level": "Read",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -1010,7 +1274,109 @@
     "aws:ResourceTag/${TagKey}",
     "partnercentral:Catalog"
    ],
-   "data_plane": null
+   "data_plane": false
+  },
+  "GetCampaign": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "Campaign"
+   ],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "GetCampaignAsset": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "Campaign"
+   ],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "GetCampaignAssetActivationTask": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "Campaign"
+   ],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "GetCampaignAssetExportTask": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "Campaign"
+   ],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "GetCampaignTemplate": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "GetChannelContract": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "ChannelContract"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
+    "partnercentral:Catalog",
+    "partnercentral:ChannelContractType"
+   ],
+   "data_plane": false
   },
   "GetCollaborationChannel": {
    "access_level": "Read",
@@ -1069,6 +1435,90 @@
    },
    "resource_types": [],
    "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "GetCustomerAccount": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "CustomerAccount"
+   ],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "GetCustomerAccountBulkJob": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "CustomerAccountBulkJob"
+   ],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "GetCustomerAccountBulkJobReportUrl": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "CustomerAccountBulkJob"
+   ],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "GetCustomerAccountStatistics": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "GetDataSubscription": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "DataSubscription"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}",
     "partnercentral:Catalog"
    ],
    "data_plane": false
@@ -1152,6 +1602,23 @@
    },
    "resource_types": [
     "Opportunity"
+   ],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "GetOpportunityBulkJobReportUrl": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "OpportunityBulkJob"
    ],
    "condition_keys": [
     "partnercentral:Catalog"
@@ -1563,6 +2030,7 @@
   "ListBusinessPlanAssociations": {
    "access_level": "List",
    "flags": {
+    "IsDataPlane": false,
     "IsList": true,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -1574,11 +2042,12 @@
    "condition_keys": [
     "partnercentral:Catalog"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "ListBusinessPlanAttachmentImportTasks": {
    "access_level": "List",
    "flags": {
+    "IsDataPlane": false,
     "IsList": true,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -1590,11 +2059,12 @@
    "condition_keys": [
     "partnercentral:Catalog"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "ListBusinessPlanAttachments": {
    "access_level": "List",
    "flags": {
+    "IsDataPlane": false,
     "IsList": true,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -1606,11 +2076,12 @@
    "condition_keys": [
     "partnercentral:Catalog"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "ListBusinessPlanHistory": {
    "access_level": "List",
    "flags": {
+    "IsDataPlane": false,
     "IsList": true,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -1622,11 +2093,12 @@
    "condition_keys": [
     "partnercentral:Catalog"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "ListBusinessPlanItems": {
    "access_level": "List",
    "flags": {
+    "IsDataPlane": false,
     "IsList": true,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -1638,11 +2110,12 @@
    "condition_keys": [
     "partnercentral:Catalog"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "ListBusinessPlanSubmissionTasks": {
    "access_level": "List",
    "flags": {
+    "IsDataPlane": false,
     "IsList": true,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -1654,11 +2127,12 @@
    "condition_keys": [
     "partnercentral:Catalog"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "ListBusinessPlans": {
    "access_level": "List",
    "flags": {
+    "IsDataPlane": false,
     "IsList": true,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -1668,7 +2142,55 @@
    "condition_keys": [
     "partnercentral:Catalog"
    ],
-   "data_plane": null
+   "data_plane": false
+  },
+  "ListCampaignAssets": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "Campaign"
+   ],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "ListCampaigns": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "ListChannelContracts": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "partnercentral:Catalog",
+    "partnercentral:ChannelContractType"
+   ],
+   "data_plane": false
   },
   "ListChannelHandshakes": {
    "access_level": "List",
@@ -1730,6 +2252,53 @@
    ],
    "data_plane": false
   },
+  "ListCustomerAccountBulkJobResults": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "CustomerAccountBulkJob"
+   ],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "ListCustomerAccountBulkJobs": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "ListDataSubscriptions": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
   "ListEngagementByAcceptingInvitationTasks": {
    "access_level": "List",
    "flags": {
@@ -1746,6 +2315,21 @@
    "data_plane": false
   },
   "ListEngagementFromOpportunityTasks": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "ListEngagementGroups": {
    "access_level": "List",
    "flags": {
     "IsDataPlane": false,
@@ -1857,6 +2441,38 @@
    "data_plane": false
   },
   "ListOpportunities": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "ListOpportunityBulkJobResults": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "OpportunityBulkJob"
+   ],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "ListOpportunityBulkJobs": {
    "access_level": "List",
    "flags": {
     "IsDataPlane": false,
@@ -2040,6 +2656,21 @@
    ],
    "data_plane": false
   },
+  "ListSocialConnections": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
   "ListSolutions": {
    "access_level": "List",
    "flags": {
@@ -2107,6 +2738,7 @@
   "PutBusinessPlanSettings": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -2116,7 +2748,7 @@
    "condition_keys": [
     "partnercentral:Catalog"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "PutProfileVisibility": {
    "access_level": "Write",
@@ -2223,9 +2855,10 @@
    ],
    "data_plane": false
   },
-  "SearchOpportunities": {
+  "SearchCampaignTemplates": {
    "access_level": "List",
    "flags": {
+    "IsDataPlane": false,
     "IsList": true,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -2235,7 +2868,52 @@
    "condition_keys": [
     "partnercentral:Catalog"
    ],
-   "data_plane": null
+   "data_plane": false
+  },
+  "SearchCustomerAccounts": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "SearchEngagements": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "SearchOpportunities": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
   },
   "SearchPartnerCentralContent": {
    "access_level": "List",
@@ -2281,6 +2959,7 @@
   "StartBusinessPlanAttachmentImportTask": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -2294,11 +2973,12 @@
     "partnercentral:AllowAwsEngagement",
     "partnercentral:Catalog"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "StartBusinessPlanSubmissionTask": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -2312,7 +2992,56 @@
     "partnercentral:AllowAwsEngagement",
     "partnercentral:Catalog"
    ],
-   "data_plane": null
+   "data_plane": false
+  },
+  "StartCampaignAssetActivationTask": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "Campaign"
+   ],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "StartCampaignAssetExportTask": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "Campaign"
+   ],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "StartCustomerAccountBulkJob": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
   },
   "StartEngagementByAcceptingInvitationTask": {
    "access_level": "Write",
@@ -2350,6 +3079,21 @@
     "aws:RequestTag/${TagKey}",
     "aws:ResourceTag/${TagKey}",
     "aws:TagKeys",
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "StartOpportunityBulkJob": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
     "partnercentral:Catalog"
    ],
    "data_plane": false
@@ -2561,7 +3305,11 @@
    "resource_types": [
     "BenefitApplication",
     "BusinessPlan",
+    "Campaign",
+    "ChannelContract",
     "ChannelHandshake",
+    "CustomerAccount",
+    "DataSubscription",
     "MarketplaceRevenueShare",
     "Opportunity",
     "Partner",
@@ -2592,7 +3340,11 @@
    "resource_types": [
     "BenefitApplication",
     "BusinessPlan",
+    "Campaign",
+    "ChannelContract",
     "ChannelHandshake",
+    "CustomerAccount",
+    "DataSubscription",
     "MarketplaceRevenueShare",
     "Opportunity",
     "Partner",
@@ -2633,6 +3385,7 @@
   "UpdateBusinessPlan": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -2646,11 +3399,12 @@
     "partnercentral:AllowAwsEngagement",
     "partnercentral:Catalog"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "UpdateBusinessPlanItem": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -2666,7 +3420,41 @@
     "partnercentral:BusinessPlanItemType",
     "partnercentral:Catalog"
    ],
-   "data_plane": null
+   "data_plane": false
+  },
+  "UpdateCampaign": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "Campaign"
+   ],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "UpdateCampaignAsset": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "Campaign"
+   ],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
   },
   "UpdateConnectionPreferences": {
    "access_level": "Write",
@@ -2683,6 +3471,23 @@
    ],
    "data_plane": false
   },
+  "UpdateCustomerAccount": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "CustomerAccount"
+   ],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
   "UpdateEngagementContext": {
    "access_level": "Write",
    "flags": {
@@ -2694,6 +3499,23 @@
    },
    "resource_types": [
     "Engagement"
+   ],
+   "condition_keys": [
+    "partnercentral:Catalog"
+   ],
+   "data_plane": false
+  },
+  "UpdateMarketplaceRevenueShare": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "MarketplaceRevenueShare"
    ],
    "condition_keys": [
     "partnercentral:Catalog"
@@ -2815,6 +3637,12 @@
   "BusinessPlan": [
    "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/business-plan/${Identifier}"
   ],
+  "Campaign": [
+   "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/campaign/${CampaignId}"
+  ],
+  "ChannelContract": [
+   "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/channel-contract/${Identifier}"
+  ],
   "ChannelHandshake": [
    "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/channel-handshake/${Identifier}"
   ],
@@ -2827,8 +3655,17 @@
   "ConnectionPreferences": [
    "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/connection-preferences"
   ],
+  "CustomerAccount": [
+   "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/customer-account/${Identifier}"
+  ],
+  "CustomerAccountBulkJob": [
+   "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/customer-account-bulk-job/${Identifier}"
+  ],
   "Dashboard": [
    "arn:${Partition}:partnercentral::${Account}:catalog/${Catalog}/ReportingData/${TableId}/Dashboard/${DashboardId}"
+  ],
+  "DataSubscription": [
+   "arn:${Partition}:partnercentral::${Account}:catalog/${Catalog}/ReportingData/${Domain}/DataSubscription/${DataSubscriptionId}"
   ],
   "Dataset": [
    "arn:${Partition}:partnercentral::${Account}:catalog/${Catalog}/ReportingData/${Domain}/Dataset/${DatasetName}"
@@ -2836,11 +3673,17 @@
   "Engagement": [
    "arn:${Partition}:partnercentral:${Region}::catalog/${Catalog}/engagement/${Identifier}"
   ],
+  "EngagementGroup": [
+   "arn:${Partition}:partnercentral:${Region}::catalog/${Catalog}/engagement-group/${Identifier}"
+  ],
   "MarketplaceRevenueShare": [
-   "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/marketplace-revenue-share/${MarketplaceProductId}"
+   "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/marketplace-revenue-share/${MarketplaceRevenueShareId}"
   ],
   "Opportunity": [
    "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/opportunity/${Identifier}"
+  ],
+  "OpportunityBulkJob": [
+   "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/opportunity-bulk-job/${Identifier}"
   ],
   "OpportunityFromEngagementTask": [
    "arn:${Partition}:partnercentral:${Region}::catalog/${Catalog}/opportunity-from-engagement-task/${TaskId}"
@@ -2862,6 +3705,9 @@
   ],
   "RevenueAttribution": [
    "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/revenue-attribution/${RevenueAttributionId}"
+  ],
+  "SocialConnection": [
+   "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/social-connection/${SocialConnectionId}"
   ],
   "Solution": [
    "arn:${Partition}:partnercentral:${Region}:${Account}:catalog/${Catalog}/solution/${Identifier}"
@@ -2899,6 +3745,9 @@
    "String"
   ],
   "partnercentral:Catalog": [
+   "String"
+  ],
+  "partnercentral:ChannelContractType": [
    "String"
   ],
   "partnercentral:ChannelHandshakeType": [

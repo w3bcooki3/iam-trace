@@ -2,7 +2,7 @@
  "prefix": "startups",
  "name": "Startups",
  "actions": {
-  "GetSpendSummary": {
+  "GetBenefitRedemption": {
    "access_level": "Read",
    "flags": {
     "IsList": false,
@@ -10,11 +10,56 @@
     "IsTaggingOnly": false,
     "IsWrite": false
    },
+   "resource_types": [
+    "benefit-redemption"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "GetSpendSummary": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
    "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListBenefitRedemptions": {
+   "access_level": "List",
+   "flags": {
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "StartBenefitRedemption": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "benefit-redemption"
+   ],
    "condition_keys": [],
    "data_plane": null
   }
  },
- "resources": {},
+ "resources": {
+  "benefit-redemption": [
+   "arn:${Partition}:startups:${Region}:${Account}:benefit-redemption/${BenefitRedemptionId}"
+  ]
+ },
  "condition_keys": {}
 }

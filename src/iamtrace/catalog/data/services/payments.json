@@ -14,6 +14,19 @@
    "condition_keys": [],
    "data_plane": null
   },
+  "BatchGetFinancialRecord": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "CreateConnectedAccount": {
    "access_level": "Write",
    "flags": {
@@ -56,6 +69,35 @@
    ],
    "data_plane": null
   },
+  "CreatePaymentsManagerIntegration": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "data_plane": null
+  },
+  "CreatePaymentsManagerIntegrationUser": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "payments-manager-integration"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
   "DeleteConnectedAccount": {
    "access_level": "Write",
    "flags": {
@@ -82,6 +124,47 @@
    "condition_keys": [],
    "data_plane": null
   },
+  "DeletePaymentsManagerIntegration": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "payments-manager-integration"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "DeletePaymentsManagerIntegrationUser": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "payments-manager-integration"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "GetAccountBalance": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "GetConnectedAccount": {
    "access_level": "Read",
    "flags": {
@@ -95,6 +178,19 @@
    ],
    "condition_keys": [],
    "data_plane": null
+  },
+  "GetFinancialRecord": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
   },
   "GetFinancingApplication": {
    "access_level": "Read",
@@ -145,9 +241,10 @@
    "data_plane": null
   },
   "GetPaymentInstrument": {
-   "access_level": "List",
+   "access_level": "Read",
    "flags": {
-    "IsList": true,
+    "IsDataPlane": false,
+    "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
     "IsWrite": false
@@ -156,9 +253,22 @@
     "payment-instrument"
    ],
    "condition_keys": [],
-   "data_plane": null
+   "data_plane": false
   },
   "GetPaymentStatus": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetPaymentsManagerIntegration": {
    "access_level": "Read",
    "flags": {
     "IsList": false,
@@ -166,7 +276,9 @@
     "IsTaggingOnly": false,
     "IsWrite": false
    },
-   "resource_types": [],
+   "resource_types": [
+    "payments-manager-integration"
+   ],
    "condition_keys": [],
    "data_plane": null
   },
@@ -181,6 +293,19 @@
    "resource_types": [],
    "condition_keys": [],
    "data_plane": null
+  },
+  "ListFinancialRecords": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
   },
   "ListFinancingApplications": {
    "access_level": "List",
@@ -221,6 +346,7 @@
   "ListPaymentInstruments": {
    "access_level": "List",
    "flags": {
+    "IsDataPlane": false,
     "IsList": true,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -228,7 +354,7 @@
    },
    "resource_types": [],
    "condition_keys": [],
-   "data_plane": null
+   "data_plane": false
   },
   "ListPaymentPreferences": {
    "access_level": "List",
@@ -266,6 +392,32 @@
    "condition_keys": [],
    "data_plane": null
   },
+  "ListPaymentsManagerIntegrationUsers": {
+   "access_level": "List",
+   "flags": {
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "payments-manager-integration"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "ListPaymentsManagerIntegrations": {
+   "access_level": "List",
+   "flags": {
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": null
+  },
   "ListTagsForResource": {
    "access_level": "List",
    "flags": {
@@ -276,7 +428,8 @@
    },
    "resource_types": [
     "connectedaccount",
-    "payment-instrument"
+    "payment-instrument",
+    "payments-manager-integration"
    ],
    "condition_keys": [],
    "data_plane": null
@@ -303,7 +456,8 @@
    },
    "resource_types": [
     "connectedaccount",
-    "payment-instrument"
+    "payment-instrument",
+    "payments-manager-integration"
    ],
    "condition_keys": [
     "aws:RequestTag/${TagKey}",
@@ -321,7 +475,8 @@
    },
    "resource_types": [
     "connectedaccount",
-    "payment-instrument"
+    "payment-instrument",
+    "payments-manager-integration"
    ],
    "condition_keys": [
     "aws:TagKeys"
@@ -363,6 +518,20 @@
    "resource_types": [],
    "condition_keys": [],
    "data_plane": null
+  },
+  "UpdatePaymentsManagerIntegration": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "payments-manager-integration"
+   ],
+   "condition_keys": [],
+   "data_plane": null
   }
  },
  "resources": {
@@ -371,6 +540,9 @@
   ],
   "payment-instrument": [
    "arn:${Partition}:payments::${Account}:payment-instrument:${ResourceId}"
+  ],
+  "payments-manager-integration": [
+   "arn:${Partition}:payments::${Account}:payments-manager-integration/${IntegrationId}"
   ]
  },
  "condition_keys": {

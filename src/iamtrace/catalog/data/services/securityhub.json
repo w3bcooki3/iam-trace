@@ -414,6 +414,36 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "CreateProviderDeployment": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "data_plane": null
+  },
+  "CreateProviderTenant": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "data_plane": null
+  },
   "CreateTicketV2": {
    "access_level": "Write",
    "flags": {
@@ -590,6 +620,36 @@
    },
    "resource_types": [
     "hub"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DeleteProviderDeployment": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "provider-deployment"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DeleteProviderTenant": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "provider-tenant"
    ],
    "condition_keys": [],
    "data_plane": false
@@ -1291,6 +1351,36 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "GetProviderDeployment": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "provider-deployment"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetProviderTenant": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "provider-tenant"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "GetRecommendedPolicyV2": {
    "access_level": "Read",
    "flags": {
@@ -1702,6 +1792,32 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "ListProviderDeployments": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListProviderTenants": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "ListSecurityControlDefinitions": {
    "access_level": "List",
    "flags": {
@@ -1740,7 +1856,9 @@
    "resource_types": [
     "automation-rule",
     "configuration-policy",
-    "hub"
+    "hub",
+    "provider-deployment",
+    "provider-tenant"
    ],
    "condition_keys": [],
    "data_plane": false
@@ -1758,6 +1876,19 @@
    ],
    "condition_keys": [],
    "data_plane": null
+  },
+  "PutProviderParameters": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
   },
   "SendFindingEvents": {
    "access_level": "Read",
@@ -1832,6 +1963,21 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "StartProviderDeployment": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "provider-deployment"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "TagResource": {
    "access_level": "Tagging",
    "flags": {
@@ -1849,7 +1995,9 @@
     "connector",
     "connectorv2",
     "hub",
-    "hubv2"
+    "hubv2",
+    "provider-deployment",
+    "provider-tenant"
    ],
    "condition_keys": [],
    "data_plane": false
@@ -1871,7 +2019,9 @@
     "connector",
     "connectorv2",
     "hub",
-    "hubv2"
+    "hubv2",
+    "provider-deployment",
+    "provider-tenant"
    ],
    "condition_keys": [],
    "data_plane": false
@@ -2026,6 +2176,36 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "UpdateProviderDeployment": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "provider-deployment"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "UpdateProviderTenant": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "provider-tenant"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "UpdateSecurityControl": {
    "access_level": "Write",
    "flags": {
@@ -2057,6 +2237,7 @@
   "UpdateSecurityHubV2": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -2066,7 +2247,7 @@
     "hubv2"
    ],
    "condition_keys": [],
-   "data_plane": null
+   "data_plane": false
   },
   "UpdateStandardsControl": {
    "access_level": "Write",
@@ -2114,6 +2295,12 @@
   ],
   "product": [
    "arn:${Partition}:securityhub:${Region}:${Account}:product/${Company}/${ProductId}"
+  ],
+  "provider-deployment": [
+   "arn:${Partition}:securityhub:${Region}:${Account}:provider-deployment/${DeploymentId}"
+  ],
+  "provider-tenant": [
+   "arn:${Partition}:securityhub:${Region}:${Account}:provider-tenant/${TenantId}"
   ]
  },
  "condition_keys": {

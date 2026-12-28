@@ -5,6 +5,7 @@
   "AssociateCollector": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -16,11 +17,160 @@
    "condition_keys": [
     "continuum:CollectorArn"
    ],
+   "data_plane": false
+  },
+  "BatchDeletePentests": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "BatchGetPentestFindings": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "BatchGetPentestJobContentMetadata": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
    "data_plane": null
+  },
+  "BatchGetPentestJobTasks": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "BatchGetPentestJobs": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "BatchGetPentestLoginValidationRuns": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "BatchGetPentestThreatModelRuns": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "BatchGetPentestThreats": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "BatchGetPentests": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "BatchGetTargetDomains": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "target-domain"
+   ],
+   "condition_keys": [],
+   "data_plane": false
   },
   "CreateCodeFinding": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -31,11 +181,12 @@
     "environments"
    ],
    "condition_keys": [],
-   "data_plane": null
+   "data_plane": false
   },
   "CreateCodeScan": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -46,11 +197,12 @@
     "environments"
    ],
    "condition_keys": [],
-   "data_plane": null
+   "data_plane": false
   },
   "CreateCollector": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -59,12 +211,16 @@
    "resource_types": [
     "collectors"
    ],
-   "condition_keys": [],
-   "data_plane": null
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "data_plane": false
   },
   "CreateEnvironment": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -75,27 +231,33 @@
     "integrations"
    ],
    "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
     "continuum:RepositoryName"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "CreateIntegration": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
     "IsWrite": true
    },
    "resource_types": [
-    "integrations"
+    "integrations",
+    "private-connections"
    ],
    "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
     "continuum:S3BucketName"
    ],
-   "data_plane": null
+   "data_plane": false
   },
-  "DeleteCollector": {
+  "CreatePackageDecision": {
    "access_level": "Write",
    "flags": {
     "IsList": false,
@@ -103,15 +265,14 @@
     "IsTaggingOnly": false,
     "IsWrite": true
    },
-   "resource_types": [
-    "collectors"
-   ],
+   "resource_types": [],
    "condition_keys": [],
    "data_plane": null
   },
-  "DeleteEnvironment": {
+  "CreatePentest": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -121,11 +282,113 @@
     "environments"
    ],
    "condition_keys": [],
+   "data_plane": false
+  },
+  "CreatePrivateConnection": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "private-connections"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
    "data_plane": null
+  },
+  "CreateSupplyChainPolicy": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "supply-chain-policy"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "data_plane": false
+  },
+  "CreateSupplyChainPolicyException": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "supply-chain-policy-exception"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "data_plane": false
+  },
+  "CreateTargetDomain": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "target-domain"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "data_plane": false
+  },
+  "DeleteCollector": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "collectors"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DeleteEnvironment": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
   },
   "DeleteIntegration": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -135,11 +398,71 @@
     "integrations"
    ],
    "condition_keys": [],
+   "data_plane": false
+  },
+  "DeletePrivateConnection": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "private-connections"
+   ],
+   "condition_keys": [],
    "data_plane": null
+  },
+  "DeleteSupplyChainPolicy": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "supply-chain-policy"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DeleteSupplyChainPolicyException": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "supply-chain-policy-exception"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DeleteTargetDomain": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "target-domain"
+   ],
+   "condition_keys": [],
+   "data_plane": false
   },
   "DisassociateCollector": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -151,11 +474,12 @@
    "condition_keys": [
     "continuum:CollectorArn"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "GetCodeFinding": {
    "access_level": "Read",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -165,11 +489,12 @@
     "code-findings"
    ],
    "condition_keys": [],
-   "data_plane": null
+   "data_plane": false
   },
   "GetCodeIssue": {
    "access_level": "Read",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -179,11 +504,12 @@
     "code-issues"
    ],
    "condition_keys": [],
-   "data_plane": null
+   "data_plane": false
   },
   "GetCodeIssueArtifact": {
    "access_level": "Read",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -193,11 +519,12 @@
     "code-issues"
    ],
    "condition_keys": [],
-   "data_plane": null
+   "data_plane": false
   },
   "GetCodeScan": {
    "access_level": "Read",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -207,11 +534,12 @@
     "code-scans"
    ],
    "condition_keys": [],
-   "data_plane": null
+   "data_plane": false
   },
   "GetCollector": {
    "access_level": "Read",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -221,11 +549,12 @@
     "collectors"
    ],
    "condition_keys": [],
-   "data_plane": null
+   "data_plane": false
   },
   "GetCollectorDataAccessAuthorization": {
    "access_level": "Read",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -237,9 +566,51 @@
    "condition_keys": [
     "continuum:EnvironmentArn"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "GetEnvironment": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetIntegration": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "integrations"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetPackageDecision": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "GetPentestEstimate": {
    "access_level": "Read",
    "flags": {
     "IsList": false,
@@ -253,7 +624,21 @@
    "condition_keys": [],
    "data_plane": null
   },
-  "GetIntegration": {
+  "GetPrivateConnection": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "private-connections"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "GetProviderRegistrationManifest": {
    "access_level": "Read",
    "flags": {
     "IsList": false,
@@ -270,6 +655,7 @@
   "GetResourcePolicy": {
    "access_level": "Read",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -279,11 +665,69 @@
     "collectors"
    ],
    "condition_keys": [],
+   "data_plane": false
+  },
+  "GetSupplyChainManagedPolicy": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "supply-chain-managed-policy"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetSupplyChainPolicy": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "supply-chain-policy"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetSupplyChainPolicyException": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "supply-chain-policy-exception"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetVulnerability": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
    "data_plane": null
   },
   "ListAssociatedCollectors": {
    "access_level": "List",
    "flags": {
+    "IsDataPlane": false,
     "IsList": true,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -293,11 +737,12 @@
     "environments"
    ],
    "condition_keys": [],
-   "data_plane": null
+   "data_plane": false
   },
   "ListAssociatedEnvironments": {
    "access_level": "List",
    "flags": {
+    "IsDataPlane": false,
     "IsList": true,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -307,11 +752,12 @@
     "collectors"
    ],
    "condition_keys": [],
-   "data_plane": null
+   "data_plane": false
   },
   "ListCodeFindings": {
    "access_level": "List",
    "flags": {
+    "IsDataPlane": false,
     "IsList": true,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -321,11 +767,12 @@
     "environments"
    ],
    "condition_keys": [],
-   "data_plane": null
+   "data_plane": false
   },
   "ListCodeIssueArtifacts": {
    "access_level": "List",
    "flags": {
+    "IsDataPlane": false,
     "IsList": true,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -335,11 +782,12 @@
     "code-issues"
    ],
    "condition_keys": [],
-   "data_plane": null
+   "data_plane": false
   },
   "ListCodeIssues": {
    "access_level": "List",
    "flags": {
+    "IsDataPlane": false,
     "IsList": true,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -349,11 +797,12 @@
     "environments"
    ],
    "condition_keys": [],
-   "data_plane": null
+   "data_plane": false
   },
   "ListCodeScans": {
    "access_level": "List",
    "flags": {
+    "IsDataPlane": false,
     "IsList": true,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -363,11 +812,12 @@
     "environments"
    ],
    "condition_keys": [],
-   "data_plane": null
+   "data_plane": false
   },
   "ListCollectors": {
    "access_level": "List",
    "flags": {
+    "IsDataPlane": false,
     "IsList": true,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -377,9 +827,78 @@
     "collectors"
    ],
    "condition_keys": [],
+   "data_plane": false
+  },
+  "ListDecisionEvidence": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
    "data_plane": null
   },
   "ListEnvironments": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListIntegrations": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "integrations"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListPackageDecisions": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "ListPentestActorMessages": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListPentestDiscoveredDomains": {
    "access_level": "List",
    "flags": {
     "IsList": true,
@@ -393,7 +912,82 @@
    "condition_keys": [],
    "data_plane": null
   },
-  "ListIntegrations": {
+  "ListPentestDiscoveredEndpoints": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListPentestFindings": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListPentestIntegratedResources": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListPentestJobTasks": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListPentestJobs": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListPentestResourcesFromIntegration": {
    "access_level": "List",
    "flags": {
     "IsList": true,
@@ -407,7 +1001,147 @@
    "condition_keys": [],
    "data_plane": null
   },
+  "ListPentestThreatModelRuns": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListPentestThreats": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListPentests": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListPrivateConnections": {
+   "access_level": "List",
+   "flags": {
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "private-connections"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "ListSupplyChainPolicies": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "supply-chain-policy"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListSupplyChainPolicyExceptions": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "supply-chain-policy-exception"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListTagsForResource": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "collectors",
+    "environments",
+    "integrations",
+    "private-connections",
+    "supply-chain-policy",
+    "supply-chain-policy-exception",
+    "target-domain"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListTargetDomains": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "target-domain"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "PutResourcePolicy": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "collectors"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ResumePentestJob": {
    "access_level": "Write",
    "flags": {
     "IsList": false,
@@ -416,7 +1150,7 @@
     "IsWrite": true
    },
    "resource_types": [
-    "collectors"
+    "environments"
    ],
    "condition_keys": [],
    "data_plane": null
@@ -424,18 +1158,186 @@
   "StartIntegrationAuthorization": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
     "IsWrite": true
    },
-   "resource_types": [],
+   "resource_types": [
+    "private-connections"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "StartPentestCodeRemediation": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "StartPentestEstimationRun": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "environments"
+   ],
    "condition_keys": [],
    "data_plane": null
+  },
+  "StartPentestJob": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "StartPentestLoginValidationRun": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "StartPentestThreatModelRun": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "StopPentestEstimationRun": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "StopPentestJob": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "StopPentestThreatModelRun": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "TagResource": {
+   "access_level": "Tagging",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": true,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "collectors",
+    "environments",
+    "integrations",
+    "private-connections",
+    "supply-chain-policy",
+    "supply-chain-policy-exception",
+    "target-domain"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "data_plane": false
+  },
+  "UntagResource": {
+   "access_level": "Tagging",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": true,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "collectors",
+    "environments",
+    "integrations",
+    "private-connections",
+    "supply-chain-policy",
+    "supply-chain-policy-exception",
+    "target-domain"
+   ],
+   "condition_keys": [
+    "aws:TagKeys"
+   ],
+   "data_plane": false
   },
   "UpdateCollector": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -445,11 +1347,12 @@
     "collectors"
    ],
    "condition_keys": [],
-   "data_plane": null
+   "data_plane": false
   },
   "UpdateEnvironment": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -462,11 +1365,12 @@
    "condition_keys": [
     "continuum:RepositoryName"
    ],
-   "data_plane": null
+   "data_plane": false
   },
   "UpdateIntegration": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -476,7 +1380,141 @@
     "integrations"
    ],
    "condition_keys": [],
+   "data_plane": false
+  },
+  "UpdatePentest": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "UpdatePentestDiscoveredDomains": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
    "data_plane": null
+  },
+  "UpdatePentestFinding": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "environments"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "UpdatePentestIntegratedResources": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "environments",
+    "integrations"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "UpdatePrivateConnectionCertificate": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "private-connections"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "UpdateSupplyChainPolicy": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "supply-chain-policy"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "UpdateSupplyChainPolicyException": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "supply-chain-policy-exception"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "UpdateTargetDomain": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "target-domain"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "VerifyTargetDomain": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "target-domain"
+   ],
+   "condition_keys": [],
+   "data_plane": false
   }
  },
  "resources": {
@@ -497,9 +1535,33 @@
   ],
   "integrations": [
    "arn:${Partition}:continuum:${Region}:${Account}:integrations/${IntegrationId}"
+  ],
+  "private-connections": [
+   "arn:${Partition}:continuum:${Region}:${Account}:private-connections/${PrivateConnectionId}"
+  ],
+  "supply-chain-managed-policy": [
+   "arn:${Partition}:continuum:${Region}:${Account}:supply-chain-managed-policy/${ManagedPolicyId}"
+  ],
+  "supply-chain-policy": [
+   "arn:${Partition}:continuum:${Region}:${Account}:supply-chain-policy/${PolicyId}"
+  ],
+  "supply-chain-policy-exception": [
+   "arn:${Partition}:continuum:${Region}:${Account}:supply-chain-policy-exception/${PolicyExceptionId}"
+  ],
+  "target-domain": [
+   "arn:${Partition}:continuum:${Region}:${Account}:target-domain/${TargetDomainId}"
   ]
  },
  "condition_keys": {
+  "aws:RequestTag/${TagKey}": [
+   "String"
+  ],
+  "aws:ResourceTag/${TagKey}": [
+   "String"
+  ],
+  "aws:TagKeys": [
+   "ArrayOfString"
+  ],
   "continuum:CollectorArn": [
    "ArrayOfARN"
   ],

@@ -49,6 +49,53 @@
    ],
    "data_plane": false
   },
+  "CreateFunction": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "data_plane": false
+  },
+  "CreateQuestionSet": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "data_plane": false
+  },
+  "CreateQuestionSetVersion": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "question-set"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "CreateScheduleAction": {
    "access_level": "Write",
    "flags": {
@@ -105,6 +152,51 @@
    },
    "resource_types": [
     "feed"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DeleteFunction": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "function"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DeleteQuestionSet": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "question-set"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DeleteQuestionSetVersion": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "question-set"
    ],
    "condition_keys": [],
    "data_plane": false
@@ -199,6 +291,21 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "GetFunction": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "function"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "GetMetadata": {
    "access_level": "Read",
    "flags": {
@@ -212,6 +319,21 @@
    ],
    "condition_keys": [],
    "data_plane": null
+  },
+  "GetQuestionSet": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "question-set"
+   ],
+   "condition_keys": [],
+   "data_plane": false
   },
   "ListDictionaries": {
    "access_level": "List",
@@ -227,6 +349,47 @@
    "data_plane": false
   },
   "ListFeeds": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListFunctions": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListQuestionSetVersions": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "question-set"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListQuestionSets": {
    "access_level": "List",
    "flags": {
     "IsDataPlane": false,
@@ -307,7 +470,9 @@
    },
    "resource_types": [
     "dictionary",
-    "feed"
+    "feed",
+    "function",
+    "question-set"
    ],
    "condition_keys": [
     "aws:RequestTag/${TagKey}",
@@ -326,7 +491,9 @@
    },
    "resource_types": [
     "dictionary",
-    "feed"
+    "feed",
+    "function",
+    "question-set"
    ],
    "condition_keys": [
     "aws:TagKeys"
@@ -362,6 +529,36 @@
    ],
    "condition_keys": [],
    "data_plane": false
+  },
+  "UpdateFunction": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "function"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "UpdateQuestionSet": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "question-set"
+   ],
+   "condition_keys": [],
+   "data_plane": false
   }
  },
  "resources": {
@@ -370,6 +567,12 @@
   ],
   "feed": [
    "arn:${Partition}:elemental-inference:${Region}:${Account}:feed/${Id}"
+  ],
+  "function": [
+   "arn:${Partition}:elemental-inference:${Region}:${Account}:function/${Id}"
+  ],
+  "question-set": [
+   "arn:${Partition}:elemental-inference:${Region}:${Account}:question-set/${Id}"
   ]
  },
  "condition_keys": {

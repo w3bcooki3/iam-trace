@@ -24,7 +24,8 @@
     "IsWrite": true
    },
    "resource_types": [
-    "knowledge-base"
+    "knowledge-base",
+    "project"
    ],
    "condition_keys": [],
    "data_plane": null
@@ -44,6 +45,77 @@
    ],
    "condition_keys": [],
    "data_plane": true
+  },
+  "ArchiveAnthropicAgent": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "anthropic-agent"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "ArchiveAnthropicMemoryStore": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "anthropic-memory-store"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "ArchiveAnthropicSession": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "anthropic-session"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "ArchiveAnthropicSessionThread": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "anthropic-session"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "ArchiveProject": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "project"
+   ],
+   "condition_keys": [],
+   "data_plane": false
   },
   "AssociateAgentCollaborator": {
    "access_level": "Write",
@@ -279,6 +351,109 @@
     "aws:TagKeys"
    ],
    "data_plane": false
+  },
+  "CreateAnthropicAgent": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "agentcore-gateway",
+    "anthropic-agent",
+    "inference-profile",
+    "s3-object"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "data_plane": null
+  },
+  "CreateAnthropicMemory": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "anthropic-memory-store"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "CreateAnthropicMemoryStore": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "anthropic-memory-store"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "data_plane": null
+  },
+  "CreateAnthropicSession": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "agentcore-gateway",
+    "agentcore-runtime",
+    "anthropic-agent",
+    "anthropic-memory-store",
+    "anthropic-self-hosted",
+    "anthropic-session",
+    "inference-profile",
+    "s3-object"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "data_plane": null
+  },
+  "CreateAnthropicSessionAttachment": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "anthropic-session"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "CreateAnthropicSessionConnection": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "anthropic-session"
+   ],
+   "condition_keys": [],
+   "data_plane": null
   },
   "CreateAutomatedReasoningPolicy": {
    "access_level": "Write",
@@ -729,6 +904,25 @@
    ],
    "data_plane": false
   },
+  "CreateProject": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "project"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys",
+    "bedrock:DataRetentionMode"
+   ],
+   "data_plane": false
+  },
   "CreatePrompt": {
    "access_level": "Write",
    "flags": {
@@ -849,6 +1043,39 @@
    ],
    "data_plane": true
   },
+  "CreateSmartRouter": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "application-inference-profile",
+    "foundation-model",
+    "inference-profile",
+    "smart-router"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "data_plane": null
+  },
+  "DeleteAccountDataRetentionStorage": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "DeleteAgent": {
    "access_level": "Write",
    "flags": {
@@ -923,6 +1150,48 @@
    ],
    "condition_keys": [],
    "data_plane": false
+  },
+  "DeleteAnthropicMemory": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "anthropic-memory-store"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "DeleteAnthropicMemoryStore": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "anthropic-memory-store"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "DeleteAnthropicSession": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "anthropic-session"
+   ],
+   "condition_keys": [],
+   "data_plane": null
   },
   "DeleteAutomatedReasoningPolicy": {
    "access_level": "Write",
@@ -1260,6 +1529,34 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "DeleteOrganizationDataRetentionStorage": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "DeleteProjectDataRetentionStorage": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "project"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "DeletePrompt": {
    "access_level": "Write",
    "flags": {
@@ -1353,6 +1650,20 @@
    ],
    "condition_keys": [],
    "data_plane": true
+  },
+  "DeleteSmartRouter": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "smart-router"
+   ],
+   "condition_keys": [],
+   "data_plane": null
   },
   "DeregisterMarketplaceModelEndpoint": {
    "access_level": "Write",
@@ -1459,6 +1770,19 @@
    "data_plane": true
   },
   "GetAccountDataRetention": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetAccountDataRetentionStorage": {
    "access_level": "Read",
    "flags": {
     "IsDataPlane": false,
@@ -1591,6 +1915,202 @@
    ],
    "condition_keys": [],
    "data_plane": false
+  },
+  "GetAnthropicAgent": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "anthropic-agent"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "GetAnthropicEncryptionConfiguration": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "anthropic-encryption-configuration"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "GetAnthropicMemories": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "anthropic-memory-store"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "GetAnthropicMemory": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "anthropic-memory-store"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "GetAnthropicMemoryStore": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "anthropic-memory-store"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "GetAnthropicMemoryVersion": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "anthropic-memory-store"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "GetAnthropicMemoryVersions": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "anthropic-memory-store"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "GetAnthropicSession": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "anthropic-session"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "GetAnthropicSessionEvents": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "anthropic-session"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "GetAnthropicSessionEventsWithResponseStream": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "anthropic-session"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "GetAnthropicSessionThread": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "anthropic-session"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "GetAnthropicSessionThreadEvents": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "anthropic-session"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "GetAnthropicSessionThreadEventsWithResponseStream": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "anthropic-session"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "GetAnthropicSessionThreads": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "anthropic-session"
+   ],
+   "condition_keys": [],
+   "data_plane": null
   },
   "GetAsyncInvoke": {
    "access_level": "Read",
@@ -2007,7 +2527,9 @@
    "resource_types": [
     "foundation-model"
    ],
-   "condition_keys": [],
+   "condition_keys": [
+    "bedrock:ProjectArn"
+   ],
    "data_plane": false
   },
   "GetFoundationModelAvailability": {
@@ -2066,7 +2588,9 @@
     "application-inference-profile",
     "inference-profile"
    ],
-   "condition_keys": [],
+   "condition_keys": [
+    "bedrock:ProjectArn"
+   ],
    "data_plane": false
   },
   "GetIngestedDocumentAcl": {
@@ -2258,6 +2782,49 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "GetOrganizationDataRetentionStorage": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetProject": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "project"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetProjectDataRetentionStorage": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "project"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "GetPrompt": {
    "access_level": "Read",
    "flags": {
@@ -2352,6 +2919,90 @@
    ],
    "condition_keys": [],
    "data_plane": true
+  },
+  "GetSmartRouter": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "smart-router"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "GetTrustedAccessProgram": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "project",
+    "trusted-access-program"
+   ],
+   "condition_keys": [
+    "bedrock:Provider"
+   ],
+   "data_plane": false
+  },
+  "GetTrustedAccessProgramAccountEnrollment": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "trusted-access-program"
+   ],
+   "condition_keys": [
+    "bedrock:Provider"
+   ],
+   "data_plane": false
+  },
+  "GetTrustedAccessProgramOrganizationEnrollment": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "trusted-access-program"
+   ],
+   "condition_keys": [
+    "bedrock:Provider"
+   ],
+   "data_plane": false
+  },
+  "GetTrustedAccessProgramProjectEnrollment": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "project",
+    "trusted-access-program"
+   ],
+   "condition_keys": [
+    "bedrock:Provider"
+   ],
+   "data_plane": false
   },
   "GetUseCaseForModelAccess": {
    "access_level": "Read",
@@ -2576,6 +3227,7 @@
     "project",
     "prompt-router",
     "provisioned-model",
+    "smart-router",
     "system-tool"
    ],
    "condition_keys": [
@@ -2586,13 +3238,15 @@
     "bedrock:ModelArn",
     "bedrock:ProjectArn",
     "bedrock:PromptRouterArn",
-    "bedrock:ServiceTier"
+    "bedrock:ServiceTier",
+    "bedrock:SmartRouterArn"
    ],
    "data_plane": true
   },
   "InvokeModelWithResponseStream": {
    "access_level": "Read",
    "flags": {
+    "IsDataPlane": true,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -2606,17 +3260,22 @@
     "foundation-model",
     "imported-model",
     "inference-profile",
+    "project",
     "prompt-router",
     "provisioned-model",
+    "smart-router",
     "system-tool"
    ],
    "condition_keys": [
     "bedrock:GuardrailIdentifier",
     "bedrock:InferenceProfileArn",
+    "bedrock:ModelArn",
+    "bedrock:ProjectArn",
     "bedrock:PromptRouterArn",
-    "bedrock:ServiceTier"
+    "bedrock:ServiceTier",
+    "bedrock:SmartRouterArn"
    ],
-   "data_plane": null
+   "data_plane": true
   },
   "InvokeTool": {
    "access_level": "Read",
@@ -2733,6 +3392,62 @@
    "resource_types": [],
    "condition_keys": [],
    "data_plane": false
+  },
+  "ListAnthropicAgentVersions": {
+   "access_level": "List",
+   "flags": {
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "anthropic-agent"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "ListAnthropicAgents": {
+   "access_level": "List",
+   "flags": {
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "project"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "ListAnthropicMemoryStores": {
+   "access_level": "List",
+   "flags": {
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "project"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "ListAnthropicSessions": {
+   "access_level": "List",
+   "flags": {
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "project"
+   ],
+   "condition_keys": [],
+   "data_plane": null
   },
   "ListAsyncInvokes": {
    "access_level": "List",
@@ -3049,7 +3764,9 @@
     "IsWrite": false
    },
    "resource_types": [],
-   "condition_keys": [],
+   "condition_keys": [
+    "bedrock:ProjectArn"
+   ],
    "data_plane": false
   },
   "ListGuardrails": {
@@ -3089,8 +3806,13 @@
     "IsTaggingOnly": false,
     "IsWrite": false
    },
-   "resource_types": [],
-   "condition_keys": [],
+   "resource_types": [
+    "application-inference-profile",
+    "inference-profile"
+   ],
+   "condition_keys": [
+    "bedrock:ProjectArn"
+   ],
    "data_plane": false
   },
   "ListIngestionJobs": {
@@ -3243,6 +3965,21 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "ListProjects": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "project"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "ListPromptRouters": {
    "access_level": "List",
    "flags": {
@@ -3325,6 +4062,18 @@
    "condition_keys": [],
    "data_plane": true
   },
+  "ListSmartRouters": {
+   "access_level": "List",
+   "flags": {
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": null
+  },
   "ListTagsForResource": {
    "access_level": "Read",
    "flags": {
@@ -3338,6 +4087,9 @@
     "advanced-prompt-optimization-job",
     "agent",
     "agent-alias",
+    "anthropic-agent",
+    "anthropic-memory-store",
+    "anthropic-session",
     "application-inference-profile",
     "async-invoke",
     "automated-reasoning-policy",
@@ -3361,12 +4113,30 @@
     "model-evaluation-job",
     "model-import-job",
     "model-invocation-job",
+    "project",
     "prompt",
     "prompt-router",
     "prompt-version",
     "provisioned-model",
     "retrieval-instruction",
-    "session"
+    "session",
+    "smart-router"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "ListTrustedAccessPrograms": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "project",
+    "trusted-access-program"
    ],
    "condition_keys": [],
    "data_plane": false
@@ -3429,6 +4199,33 @@
    ],
    "data_plane": false
   },
+  "PutAccountDataRetentionStorage": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "PutAnthropicEncryptionConfiguration": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "anthropic-encryption-configuration"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
   "PutEnforcedGuardrailConfiguration": {
    "access_level": "Write",
    "flags": {
@@ -3482,6 +4279,34 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "PutOrganizationDataRetentionStorage": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "PutProjectDataRetentionStorage": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "project"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "PutResourcePolicy": {
    "access_level": "Write",
    "flags": {
@@ -3503,6 +4328,61 @@
    ],
    "data_plane": false
   },
+  "PutTrustedAccessProgramAccountEnrollment": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "trusted-access-program"
+   ],
+   "condition_keys": [
+    "bedrock:Provider",
+    "bedrock:TrustedAccessProgramOptIn"
+   ],
+   "data_plane": false
+  },
+  "PutTrustedAccessProgramOrganizationEnrollment": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "trusted-access-program"
+   ],
+   "condition_keys": [
+    "bedrock:Provider",
+    "bedrock:TrustedAccessProgramOptIn"
+   ],
+   "data_plane": false
+  },
+  "PutTrustedAccessProgramProjectEnrollment": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "project",
+    "trusted-access-program"
+   ],
+   "condition_keys": [
+    "bedrock:Provider",
+    "bedrock:TrustedAccessProgramOptIn"
+   ],
+   "data_plane": false
+  },
   "PutUseCaseForModelAccess": {
    "access_level": "Write",
    "flags": {
@@ -3515,6 +4395,20 @@
    "resource_types": [],
    "condition_keys": [],
    "data_plane": false
+  },
+  "RedactAnthropicMemoryVersion": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "anthropic-memory-store"
+   ],
+   "condition_keys": [],
+   "data_plane": null
   },
   "RegisterMarketplaceModelEndpoint": {
    "access_level": "Write",
@@ -3587,6 +4481,48 @@
    "condition_keys": [],
    "data_plane": true
   },
+  "SelectModel": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "smart-router"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "SendAnthropicSessionEvents": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "anthropic-session"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "SendKnowledgeBaseEntities": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "knowledge-base"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
   "StartAutomatedReasoningPolicyBuildWorkflow": {
    "access_level": "Write",
    "flags": {
@@ -3646,6 +4582,58 @@
     "knowledge-base"
    ],
    "condition_keys": [],
+   "data_plane": false
+  },
+  "StartTrustedAccessProgramAccountApplication": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "trusted-access-program"
+   ],
+   "condition_keys": [
+    "bedrock:Provider"
+   ],
+   "data_plane": false
+  },
+  "StartTrustedAccessProgramOrganizationApplication": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "trusted-access-program"
+   ],
+   "condition_keys": [
+    "bedrock:Provider"
+   ],
+   "data_plane": false
+  },
+  "StartTrustedAccessProgramProjectApplication": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "project",
+    "trusted-access-program"
+   ],
+   "condition_keys": [
+    "bedrock:Provider"
+   ],
    "data_plane": false
   },
   "StopAdvancedPromptOptimizationJob": {
@@ -3753,6 +4741,9 @@
     "advanced-prompt-optimization-job",
     "agent",
     "agent-alias",
+    "anthropic-agent",
+    "anthropic-memory-store",
+    "anthropic-session",
     "application-inference-profile",
     "async-invoke",
     "automated-reasoning-policy",
@@ -3776,12 +4767,14 @@
     "model-evaluation-job",
     "model-import-job",
     "model-invocation-job",
+    "project",
     "prompt",
     "prompt-router",
     "prompt-version",
     "provisioned-model",
     "retrieval-instruction",
-    "session"
+    "session",
+    "smart-router"
    ],
    "condition_keys": [
     "aws:RequestTag/${TagKey}",
@@ -3802,6 +4795,9 @@
     "advanced-prompt-optimization-job",
     "agent",
     "agent-alias",
+    "anthropic-agent",
+    "anthropic-memory-store",
+    "anthropic-session",
     "application-inference-profile",
     "async-invoke",
     "automated-reasoning-policy",
@@ -3825,12 +4821,14 @@
     "model-evaluation-job",
     "model-import-job",
     "model-invocation-job",
+    "project",
     "prompt",
     "prompt-router",
     "prompt-version",
     "provisioned-model",
     "retrieval-instruction",
-    "session"
+    "session",
+    "smart-router"
    ],
    "condition_keys": [
     "aws:TagKeys"
@@ -3912,6 +4910,67 @@
    ],
    "condition_keys": [],
    "data_plane": false
+  },
+  "UpdateAnthropicAgent": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "agentcore-gateway",
+    "anthropic-agent",
+    "inference-profile",
+    "s3-object"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "UpdateAnthropicMemory": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "anthropic-memory-store"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "UpdateAnthropicMemoryStore": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "anthropic-memory-store"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "UpdateAnthropicSession": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "agentcore-gateway",
+    "anthropic-agent",
+    "anthropic-session"
+   ],
+   "condition_keys": [],
+   "data_plane": null
   },
   "UpdateAutomatedReasoningPolicy": {
    "access_level": "Write",
@@ -4114,6 +5173,23 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "UpdateProject": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "project"
+   ],
+   "condition_keys": [
+    "bedrock:DataRetentionMode"
+   ],
+   "data_plane": false
+  },
   "UpdatePrompt": {
    "access_level": "Write",
    "flags": {
@@ -4176,6 +5252,23 @@
    "condition_keys": [],
    "data_plane": true
   },
+  "UpdateSmartRouter": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "application-inference-profile",
+    "foundation-model",
+    "inference-profile",
+    "smart-router"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
   "ValidateFlowDefinition": {
    "access_level": "Read",
    "flags": {
@@ -4199,6 +5292,27 @@
   ],
   "agent-alias": [
    "arn:${Partition}:bedrock:${Region}:${Account}:agent-alias/${AgentId}/${AgentAliasId}"
+  ],
+  "agentcore-gateway": [
+   "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:gateway/${GatewayId}"
+  ],
+  "agentcore-runtime": [
+   "arn:${Partition}:bedrock-agentcore:${Region}:${Account}:runtime/${RuntimeId}"
+  ],
+  "anthropic-agent": [
+   "arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-agent/${AgentId}"
+  ],
+  "anthropic-encryption-configuration": [
+   "arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-encryption-configuration/default"
+  ],
+  "anthropic-memory-store": [
+   "arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-memory-store/${MemoryStoreId}"
+  ],
+  "anthropic-self-hosted": [
+   "arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-self-hosted"
+  ],
+  "anthropic-session": [
+   "arn:${Partition}:bedrock:${Region}:${Account}:project/${ProjectId}/anthropic-session/${SessionId}"
   ],
   "application-inference-profile": [
    "arn:${Partition}:bedrock:${Region}:${Account}:application-inference-profile/${ResourceId}"
@@ -4308,11 +5422,20 @@
   "retrieval-instruction": [
    "arn:${Partition}:bedrock:${Region}:${Account}:retrieval-instruction/${RetrievalInstructionId}"
   ],
+  "s3-object": [
+   "arn:${Partition}:s3:::${BucketName}/${ObjectName}"
+  ],
   "session": [
    "arn:${Partition}:bedrock:${Region}:${Account}:session/${SessionId}"
   ],
+  "smart-router": [
+   "arn:${Partition}:bedrock:${Region}:${Account}:smart-router/${ResourceId}"
+  ],
   "system-tool": [
    "arn:${Partition}:bedrock::${Account}:system-tool/${ResourceId}"
+  ],
+  "trusted-access-program": [
+   "arn:${Partition}:bedrock::aws:trusted-access-program/${ProgramId}"
   ]
  },
  "condition_keys": {
@@ -4324,6 +5447,27 @@
   ],
   "aws:TagKeys": [
    "ArrayOfString"
+  ],
+  "bedrock:AnthropicAgentsCreatorRoleArn": [
+   "ARN"
+  ],
+  "bedrock:AnthropicAgentsOverrideMcpServers": [
+   "Bool"
+  ],
+  "bedrock:AnthropicAgentsOverrideModel": [
+   "Bool"
+  ],
+  "bedrock:AnthropicAgentsOverrideSkills": [
+   "Bool"
+  ],
+  "bedrock:AnthropicAgentsOverrideSystem": [
+   "Bool"
+  ],
+  "bedrock:AnthropicAgentsOverrideTools": [
+   "Bool"
+  ],
+  "bedrock:AnthropicMemoryStoreAccess": [
+   "String"
   ],
   "bedrock:BearerTokenType": [
    "String"
@@ -4349,11 +5493,20 @@
   "bedrock:PromptRouterArn": [
    "ARN"
   ],
+  "bedrock:Provider": [
+   "String"
+  ],
   "bedrock:ServiceTier": [
    "String"
   ],
+  "bedrock:SmartRouterArn": [
+   "ARN"
+  ],
   "bedrock:ThirdPartyKnowledgeBaseCredentialsSecretArn": [
    "ARN"
+  ],
+  "bedrock:TrustedAccessProgramOptIn": [
+   "String"
   ]
  }
 }

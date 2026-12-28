@@ -2,6 +2,21 @@
  "prefix": "end-user-messaging",
  "name": "End User Messaging",
  "actions": {
+  "CreateAgreementAcceptance": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "data_plane": null
+  },
   "CreateBrandProfile": {
    "access_level": "Write",
    "flags": {
@@ -75,6 +90,20 @@
    "condition_keys": [],
    "data_plane": null
   },
+  "DeleteAgreementAcceptance": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "agreement-acceptance"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
   "DeleteBrandProfile": {
    "access_level": "Write",
    "flags": {
@@ -113,6 +142,32 @@
    },
    "resource_types": [
     "notify-code-configuration"
+   ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "GetAgreement": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "GetAgreementAcceptance": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "agreement-acceptance"
    ],
    "condition_keys": [],
    "data_plane": null
@@ -168,6 +223,30 @@
    "resource_types": [
     "notify-code-configuration"
    ],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "ListAgreementAcceptances": {
+   "access_level": "List",
+   "flags": {
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "ListAgreements": {
+   "access_level": "List",
+   "flags": {
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
    "condition_keys": [],
    "data_plane": null
   },
@@ -244,6 +323,7 @@
     "IsWrite": false
    },
    "resource_types": [
+    "agreement-acceptance",
     "brand-profile",
     "notify-code-configuration"
    ],
@@ -273,6 +353,7 @@
     "IsWrite": true
    },
    "resource_types": [
+    "agreement-acceptance",
     "brand-profile",
     "notify-code-configuration"
    ],
@@ -292,6 +373,7 @@
     "IsWrite": true
    },
    "resource_types": [
+    "agreement-acceptance",
     "brand-profile",
     "notify-code-configuration"
    ],
@@ -299,6 +381,20 @@
     "aws:ResourceTag/${TagKey}",
     "aws:TagKeys"
    ],
+   "data_plane": null
+  },
+  "UpdateAgreementAcceptance": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "agreement-acceptance"
+   ],
+   "condition_keys": [],
    "data_plane": null
   },
   "UpdateBrandProfile": {
@@ -385,6 +481,9 @@
   }
  },
  "resources": {
+  "agreement-acceptance": [
+   "arn:${Partition}:end-user-messaging::${Account}:agreement-acceptance/${ResourceId}"
+  ],
   "brand-profile": [
    "arn:${Partition}:end-user-messaging:${Region}:${Account}:brand-profile/${ResourceId}"
   ],

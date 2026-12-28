@@ -2,6 +2,21 @@
  "prefix": "aws-marketplace",
  "name": "Marketplace",
  "actions": {
+  "AcceptAgreementApproval": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "aws-marketplace:AgreementType"
+   ],
+   "data_plane": false
+  },
   "AcceptAgreementApprovalRequest": {
    "access_level": "Write",
    "flags": {
@@ -153,14 +168,17 @@
   "CancelAgreementRequest": {
    "access_level": "Write",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
     "IsWrite": true
    },
    "resource_types": [],
-   "condition_keys": [],
-   "data_plane": null
+   "condition_keys": [
+    "aws-marketplace:AgreementType"
+   ],
+   "data_plane": false
   },
   "CancelChangeSet": {
    "access_level": "Write",
@@ -193,6 +211,24 @@
    ],
    "data_plane": false
   },
+  "CreateDataSubscription": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "DataSubscription"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "data_plane": false
+  },
   "CreatePrivateMarketplaceRequests": {
    "access_level": "Write",
    "flags": {
@@ -221,6 +257,23 @@
     "aws:TagKeys"
    ],
    "data_plane": null
+  },
+  "DeleteDataSubscription": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "DataSubscription"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
+   "data_plane": false
   },
   "DeleteResourcePolicy": {
    "access_level": "Permissions management",
@@ -346,6 +399,21 @@
    "condition_keys": [],
    "data_plane": null
   },
+  "GetAgreementApproval": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "aws-marketplace:AgreementType"
+   ],
+   "data_plane": false
+  },
   "GetAgreementApprovalRequest": {
    "access_level": "Read",
    "flags": {
@@ -371,6 +439,21 @@
    "condition_keys": [
     "aws-marketplace:AgreementType",
     "aws-marketplace:PartyType"
+   ],
+   "data_plane": false
+  },
+  "GetAgreementContacts": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "aws-marketplace:AgreementType"
    ],
    "data_plane": false
   },
@@ -408,14 +491,47 @@
   "GetAgreementRequest": {
    "access_level": "Read",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
     "IsWrite": false
    },
    "resource_types": [],
-   "condition_keys": [],
-   "data_plane": null
+   "condition_keys": [
+    "aws-marketplace:AgreementType"
+   ],
+   "data_plane": false
+  },
+  "GetAgreementRequestApprovalPlans": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "aws-marketplace:AgreementType"
+   ],
+   "data_plane": false
+  },
+  "GetAgreementRequestTerms": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "aws-marketplace:AgreementType"
+   ],
+   "data_plane": false
   },
   "GetAgreementTerms": {
    "access_level": "List",
@@ -462,6 +578,57 @@
     "Dashboard"
    ],
    "condition_keys": [],
+   "data_plane": false
+  },
+  "GetDataSubscription": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "DataSubscription"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
+   "data_plane": false
+  },
+  "GetDeploymentConfiguration": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "DeploymentConfiguration"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
+   "data_plane": false
+  },
+  "GetDeploymentConfigurationJob": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "DeploymentConfiguration"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
    "data_plane": false
   },
   "GetEntitlements": {
@@ -565,6 +732,36 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "GetPrincipalOffer": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "PrincipalOffer"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetPrincipalOfferTerms": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "PrincipalOffer"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "GetProduct": {
    "access_level": "Read",
    "flags": {
@@ -612,6 +809,7 @@
   "GetSellerReportingData": {
    "access_level": "Read",
    "flags": {
+    "IsDataPlane": false,
     "IsList": false,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -621,7 +819,7 @@
     "SellerDataset"
    ],
    "condition_keys": [],
-   "data_plane": null
+   "data_plane": false
   },
   "GetTaxComplianceProfile": {
    "access_level": "Read",
@@ -676,6 +874,19 @@
    "resource_types": [],
    "condition_keys": [],
    "data_plane": null
+  },
+  "ListAgreementApprovals": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": false
   },
   "ListAgreementCancellationRequests": {
    "access_level": "List",
@@ -743,6 +954,7 @@
   "ListAgreementRequests": {
    "access_level": "List",
    "flags": {
+    "IsDataPlane": false,
     "IsList": true,
     "IsPermissionManagement": false,
     "IsTaggingOnly": false,
@@ -750,7 +962,7 @@
    },
    "resource_types": [],
    "condition_keys": [],
-   "data_plane": null
+   "data_plane": false
   },
   "ListAssessments": {
    "access_level": "List",
@@ -762,7 +974,9 @@
     "IsWrite": false
    },
    "resource_types": [],
-   "condition_keys": [],
+   "condition_keys": [
+    "aws-marketplace:Catalog"
+   ],
    "data_plane": false
   },
   "ListBillingAdjustmentRequests": {
@@ -803,7 +1017,39 @@
     "IsWrite": false
    },
    "resource_types": [],
+   "condition_keys": [
+    "aws-marketplace:Catalog"
+   ],
+   "data_plane": false
+  },
+  "ListDataSubscriptions": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
    "condition_keys": [],
+   "data_plane": false
+  },
+  "ListDeploymentConfigurationJobs": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "DeploymentConfiguration"
+   ],
+   "condition_keys": [
+    "aws:ResourceTag/${TagKey}"
+   ],
    "data_plane": false
   },
   "ListEntities": {
@@ -816,7 +1062,9 @@
     "IsWrite": false
    },
    "resource_types": [],
-   "condition_keys": [],
+   "condition_keys": [
+    "aws-marketplace:Catalog"
+   ],
    "data_plane": false
   },
   "ListEntitlementDetails": {
@@ -869,6 +1117,21 @@
    "resource_types": [],
    "condition_keys": [],
    "data_plane": null
+  },
+  "ListListingAttributes": {
+   "access_level": "List",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "Listing"
+   ],
+   "condition_keys": [],
+   "data_plane": false
   },
   "ListPayables": {
    "access_level": "List",
@@ -932,7 +1195,10 @@
     "IsWrite": false
    },
    "resource_types": [
+    "Assessment",
     "ChangeSet",
+    "DataSubscription",
+    "DeploymentConfiguration",
     "DeploymentParameter",
     "Entity",
     "InvoiceSubmissionTask",
@@ -1009,6 +1275,18 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "PreparePunchoutOrder": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": null
+  },
   "PutDeploymentParameter": {
    "access_level": "Write",
    "flags": {
@@ -1068,6 +1346,21 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "RejectAgreementApproval": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "aws-marketplace:AgreementType"
+   ],
+   "data_plane": false
+  },
   "RejectAgreementApprovalRequest": {
    "access_level": "Write",
    "flags": {
@@ -1124,6 +1417,18 @@
    "resource_types": [],
    "condition_keys": [],
    "data_plane": false
+  },
+  "ResolvePunchoutConnection": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": null
   },
   "SearchAgreements": {
    "access_level": "List",
@@ -1203,6 +1508,38 @@
    ],
    "data_plane": false
   },
+  "StartAgreementApprovals": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "aws-marketplace:AgreementType"
+   ],
+   "data_plane": null
+  },
+  "StartAssessment": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "Entity"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:TagKeys"
+   ],
+   "data_plane": false
+  },
   "StartBuild": {
    "access_level": "Write",
    "flags": {
@@ -1232,6 +1569,25 @@
     "aws:RequestTag/${TagKey}",
     "aws:TagKeys",
     "catalog:ChangeType"
+   ],
+   "data_plane": false
+  },
+  "StartDeploymentConfigurationJob": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "DeploymentConfiguration"
+   ],
+   "condition_keys": [
+    "aws:RequestTag/${TagKey}",
+    "aws:ResourceTag/${TagKey}",
+    "aws:TagKeys"
    ],
    "data_plane": false
   },
@@ -1308,7 +1664,10 @@
     "IsWrite": true
    },
    "resource_types": [
+    "Assessment",
     "ChangeSet",
+    "DataSubscription",
+    "DeploymentConfiguration",
     "DeploymentParameter",
     "Entity",
     "InvoiceSubmissionTask",
@@ -1347,7 +1706,10 @@
     "IsWrite": true
    },
    "resource_types": [
+    "Assessment",
     "ChangeSet",
+    "DataSubscription",
+    "DeploymentConfiguration",
     "DeploymentParameter",
     "Entity",
     "InvoiceSubmissionTask",
@@ -1433,6 +1795,12 @@
   "Dashboard": [
    "arn:${Partition}:aws-marketplace::${Account}:${Catalog}/ReportingData/${FactTable}/Dashboard/${DashboardName}"
   ],
+  "DataSubscription": [
+   "arn:${Partition}:aws-marketplace::${Account}:${Catalog}/ReportingData/${FactTable}/DataSubscription/${DataSubscriptionId}"
+  ],
+  "DeploymentConfiguration": [
+   "arn:${Partition}:aws-marketplace:${Region}:${Account}:DeploymentConfiguration:catalogs/${CatalogName}/products/${ProductId}/delivery-options/${DeliveryOptionType}"
+  ],
   "DeploymentParameter": [
    "arn:${Partition}:aws-marketplace:${Region}:${Account}:DeploymentParameter:catalogs/${CatalogName}/products/${ProductId}/${ResourceId}"
   ],
@@ -1453,6 +1821,9 @@
   ],
   "OfferSet": [
    "arn:${Partition}:aws-marketplace:::catalog/${CatalogName}/offerSet/${OfferSetId}"
+  ],
+  "PrincipalOffer": [
+   "arn:${Partition}:aws-marketplace:::catalog/${CatalogName}/principalOffer/${PrincipalOfferId}"
   ],
   "Product": [
    "arn:${Partition}:aws-marketplace:::catalog/${CatalogName}/product/${ProductId}"
@@ -1479,6 +1850,9 @@
  "condition_keys": {
   "aws-marketplace:AgreementType": [
    "ArrayOfString"
+  ],
+  "aws-marketplace:Catalog": [
+   "String"
   ],
   "aws-marketplace:Intent": [
    "String"

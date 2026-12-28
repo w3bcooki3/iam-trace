@@ -81,7 +81,8 @@
    },
    "resource_types": [
     "CaseRule",
-    "Domain"
+    "Domain",
+    "Field"
    ],
    "condition_keys": [],
    "data_plane": false
@@ -126,6 +127,7 @@
    },
    "resource_types": [
     "Domain",
+    "Field",
     "Layout"
    ],
    "condition_keys": [],
@@ -143,9 +145,11 @@
    "resource_types": [
     "Case",
     "Domain",
+    "Field",
     "RelatedItem"
    ],
    "condition_keys": [
+    "cases:IsBatchAction",
     "connect:UserArn"
    ],
    "data_plane": false
@@ -160,7 +164,9 @@
     "IsWrite": true
    },
    "resource_types": [
+    "CaseRule",
     "Domain",
+    "Field",
     "Layout",
     "Template"
    ],
@@ -358,6 +364,22 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "GetMergeCasesStatus": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "Case",
+    "Domain"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "GetTemplate": {
    "access_level": "Read",
    "flags": {
@@ -501,7 +523,8 @@
     "IsWrite": true
    },
    "resource_types": [
-    "Domain"
+    "Domain",
+    "Field"
    ],
    "condition_keys": [],
    "data_plane": false
@@ -531,9 +554,12 @@
     "IsWrite": false
    },
    "resource_types": [
-    "Domain"
+    "Domain",
+    "Field"
    ],
-   "condition_keys": [],
+   "condition_keys": [
+    "cases:SearchTag/${TagKey}"
+   ],
    "data_plane": false
   },
   "SearchRelatedItems": {
@@ -550,6 +576,25 @@
     "Domain"
    ],
    "condition_keys": [],
+   "data_plane": false
+  },
+  "StartMergeCases": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "Case",
+    "Domain",
+    "RelatedItem"
+   ],
+   "condition_keys": [
+    "connect:UserArn"
+   ],
    "data_plane": false
   },
   "TagResource": {
@@ -614,6 +659,7 @@
     "Field"
    ],
    "condition_keys": [
+    "cases:IsBatchAction",
     "connect:UserArn"
    ],
    "data_plane": false
@@ -629,7 +675,8 @@
    },
    "resource_types": [
     "CaseRule",
-    "Domain"
+    "Domain",
+    "Field"
    ],
    "condition_keys": [],
    "data_plane": false
@@ -661,6 +708,7 @@
    },
    "resource_types": [
     "Domain",
+    "Field",
     "Layout"
    ],
    "condition_keys": [],
@@ -678,6 +726,7 @@
    "resource_types": [
     "Case",
     "Domain",
+    "Field",
     "RelatedItem"
    ],
    "condition_keys": [],
@@ -693,7 +742,10 @@
     "IsWrite": true
    },
    "resource_types": [
+    "CaseRule",
     "Domain",
+    "Field",
+    "Layout",
     "Template"
    ],
    "condition_keys": [],
@@ -736,7 +788,13 @@
   "cases:CreatedBy": [
    "String"
   ],
+  "cases:IsBatchAction": [
+   "Bool"
+  ],
   "cases:RelatedItemType": [
+   "String"
+  ],
+  "cases:SearchTag/${TagKey}": [
    "String"
   ],
   "connect:UserArn": [

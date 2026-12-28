@@ -141,6 +141,38 @@
    ],
    "data_plane": false
   },
+  "DeleteMemberCertificate": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "acm:MemberAccountId",
+    "acm:MemberRegion",
+    "acm:MemberResourceArn"
+   ],
+   "data_plane": null
+  },
+  "DeleteMemberCertificateAuthority": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "acm:MemberAccountId",
+    "acm:MemberRegion",
+    "acm:MemberResourceArn"
+   ],
+   "data_plane": null
+  },
   "DescribeAcmeAccount": {
    "access_level": "Read",
    "flags": {
@@ -271,6 +303,30 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "GetInventoryConfiguration": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "GetInventoryInsights": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": null
+  },
   "ImportCertificate": {
    "access_level": "Write",
    "flags": {
@@ -371,6 +427,42 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "ListInventoryFindings": {
+   "access_level": "Read",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "ListInventoryRelatedResources": {
+   "access_level": "List",
+   "flags": {
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": null
+  },
+  "ListInventoryUsages": {
+   "access_level": "List",
+   "flags": {
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": null
+  },
   "ListTagsForCertificate": {
    "access_level": "Read",
    "flags": {
@@ -416,6 +508,18 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "PutInventoryConfiguration": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": null
+  },
   "RemoveTagsFromCertificate": {
    "access_level": "Tagging",
    "flags": {
@@ -448,6 +552,22 @@
    ],
    "condition_keys": [],
    "data_plane": false
+  },
+  "RenewMemberCertificate": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "acm:MemberAccountId",
+    "acm:MemberRegion",
+    "acm:MemberResourceArn"
+   ],
+   "data_plane": null
   },
   "RequestCertificate": {
    "access_level": "Write",
@@ -486,6 +606,22 @@
    ],
    "condition_keys": [],
    "data_plane": false
+  },
+  "RestoreMemberCertificateAuthority": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "acm:MemberAccountId",
+    "acm:MemberRegion",
+    "acm:MemberResourceArn"
+   ],
+   "data_plane": null
   },
   "RevokeAcmeAccount": {
    "access_level": "Write",
@@ -533,6 +669,38 @@
    ],
    "data_plane": false
   },
+  "RevokeMemberCertificate": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "acm:MemberAccountId",
+    "acm:MemberRegion",
+    "acm:MemberResourceArn"
+   ],
+   "data_plane": null
+  },
+  "RevokeMemberIssuedCertificate": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "acm:MemberAccountId",
+    "acm:MemberRegion",
+    "acm:MemberResourceArn"
+   ],
+   "data_plane": null
+  },
   "SearchCertificates": {
    "access_level": "List",
    "flags": {
@@ -545,6 +713,18 @@
    "resource_types": [],
    "condition_keys": [],
    "data_plane": false
+  },
+  "SearchInventory": {
+   "access_level": "List",
+   "flags": {
+    "IsList": true,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [],
+   "condition_keys": [],
+   "data_plane": null
   },
   "TagResource": {
    "access_level": "Tagging",
@@ -645,6 +825,38 @@
     "acm:ValidationMethod"
    ],
    "data_plane": false
+  },
+  "UpdateMemberCertificateAuthority": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "acm:MemberAccountId",
+    "acm:MemberRegion",
+    "acm:MemberResourceArn"
+   ],
+   "data_plane": null
+  },
+  "UpdateMemberCertificateOptions": {
+   "access_level": "Write",
+   "flags": {
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [],
+   "condition_keys": [
+    "acm:MemberAccountId",
+    "acm:MemberRegion",
+    "acm:MemberResourceArn"
+   ],
+   "data_plane": null
   }
  },
  "resources": {
@@ -679,6 +891,15 @@
   ],
   "acm:KeyAlgorithm": [
    "String"
+  ],
+  "acm:MemberAccountId": [
+   "String"
+  ],
+  "acm:MemberRegion": [
+   "String"
+  ],
+  "acm:MemberResourceArn": [
+   "ARN"
   ],
   "acm:ValidationMethod": [
    "String"

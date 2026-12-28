@@ -51,6 +51,21 @@
    ],
    "data_plane": false
   },
+  "DeleteMpaConfiguration": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "account"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
   "DisableRegion": {
    "access_level": "Write",
    "flags": {
@@ -149,6 +164,21 @@
    "resource_types": [
     "account",
     "accountInOrganization"
+   ],
+   "condition_keys": [],
+   "data_plane": false
+  },
+  "GetMpaConfiguration": {
+   "access_level": "Read",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": false
+   },
+   "resource_types": [
+    "account"
    ],
    "condition_keys": [],
    "data_plane": false
@@ -267,6 +297,23 @@
    "condition_keys": [],
    "data_plane": false
   },
+  "PutMpaConfiguration": {
+   "access_level": "Write",
+   "flags": {
+    "IsDataPlane": false,
+    "IsList": false,
+    "IsPermissionManagement": false,
+    "IsTaggingOnly": false,
+    "IsWrite": true
+   },
+   "resource_types": [
+    "account"
+   ],
+   "condition_keys": [
+    "account:MpaApprovalTeamArn"
+   ],
+   "data_plane": false
+  },
   "ReopenAccount": {
    "access_level": "Write",
    "flags": {
@@ -351,6 +398,9 @@
   ],
   "account:EmailTargetDomain": [
    "String"
+  ],
+  "account:MpaApprovalTeamArn": [
+   "ARN"
   ],
   "account:TargetRegion": [
    "String"
